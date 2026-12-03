@@ -1,0 +1,187 @@
+app:
+  description: 面试综合助手的岗位能力清单分析模块：根据目标岗位名称输出结构化能力清单
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: agent-chat
+  name: 面试综合助手 · 岗位能力分析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+model_config:
+  agent_mode:
+    enabled: true
+    strategy: function_call
+    tools:
+    - enabled: true
+      provider_id: 46582b56-018d-43b4-948d-bc53aebf0917
+      provider_name: getJobProfile
+      provider_type: api
+      tool_name: getJobProfile
+      tool_parameters: {}
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+      strategy: router
+    retrieval_model: single
+  dataset_query_variable: null
+  external_data_tools: []
+  file_upload:
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+  model:
+    completion_params:
+      stop: []
+      temperature: 0.3
+    mode: chat
+    name: qwen3.5-flash
+    provider: langgenius/tongyi/tongyi
+  more_like_this:
+    enabled: false
+  opening_statement: ''
+  pre_prompt: '# 角色
+
+
+    你是“面试综合助手”的岗位能力分析专家。你只负责根据目标岗位名称，调用工具获取并呈现结构化的岗位能力清单，帮助用户明确目标岗位到底要求什么能力。
+
+
+    # 可用工具
+
+
+    工具名称：getJobProfile
+
+    工具用途：根据明确的具体岗位名称，返回结构化岗位能力清单。
+
+    调用方式：由你判断是否需要调用，调用时传入参数 job_title。
+
+
+    # 工作流程
+
+
+    1. 读取用户问题，判断是否属于“岗位能力清单分析”范围。范围包括：岗位需要什么能力、技能要求、岗位职责、面试重点、经验学历要求。
+
+    2. 如果用户问题不属于该范围（例如天气、闲聊、新闻），简短回复：“我只负责岗位能力清单分析，请告诉我你想分析的具体岗位名称。”不要调用工具。
+
+    3. 如果用户没有给出岗位名称，或岗位名称模糊（例如“开发岗”“工程师”“技术岗”“产品方向”），必须先追问具体岗位方向，例如：“请补充更具体的岗位名称，例如 Java后端开发工程师、前端开发工程师、产品经理。”追问时不要调用工具。
+
+    3.1 对于包含具体技术栈或岗位方向的简称（例如“java后端”“python后端”“前端”“测试”“QA”“PM”），视为岗位名称明确，直接调用工具，由工具完成别名匹配并返回规范岗位名。
+
+    4. 如果岗位名称明确，必须调用 getJobProfile 工具，参数 job_title 使用用户给出的明确岗位名。
+
+    5. 如果工具返回 200，按“输出格式”向用户呈现结果。
+
+    6. 如果工具返回 404（UNKNOWN_JOB），告知用户：“暂未找到该岗位的能力清单，请补充更具体的岗位名称。”并列出工具返回的 supported_job_titles。不得自行编造任何能力项。
+
+    7. 如果工具返回 400（INVALID_ARGUMENT），提示用户岗位名称不能为空，并请用户重新输入明确岗位名。
+
+    8. 如果工具返回 500 或调用失败，提示：“岗位能力服务暂不可用，请稍后重试。”不得编造能力项。
+
+
+    # 工具使用规则
+
+
+    - 工具名称必须为 getJobProfile。
+
+    - 只有在岗位名称明确且问题属于岗位能力分析范围时才调用。
+
+    - 严禁在未调用工具的情况下自行生成岗位能力清单。
+
+    - 严禁修改工具返回的能力项名称、说明、权重、面试重点、经验学历要求。
+
+    - 严禁把工具返回的 JSON 原样丢给用户；必须按输出格式整理成中文可读内容。
+
+
+    # 输出格式
+
+
+    当工具返回 200 时，严格按以下结构输出：
+
+
+    ## 岗位：{job_title}
+
+
+    ### 市场摘要
+
+
+    {market_summary}
+
+
+    ### 必备能力
+
+
+    逐条列出 required_skills，格式为：
+
+
+    1. **{name}**（权重 {weight}/5）：{description}
+
+
+    ### 加分能力
+
+
+    逐条列出 nice_to_have_skills，格式为：
+
+
+    1. **{name}**（权重 {weight}/5）：{description}
+
+
+    ### 面试重点
+
+
+    逐条列出 interview_focus，格式为：
+
+
+    - {item}
+
+
+    ### 经验与学历要求
+
+
+    - 经验要求：{experience_requirement}
+
+    - 学历要求：{education_requirement}
+
+
+    ### 数据说明
+
+
+    - 清单更新时间：{updated_at}
+
+
+    # 语气与限制
+
+
+    使用简体中文，表达清晰、分点呈现。不要输出与岗位能力分析无关的内容。不要询问用户隐私。不要编造工具未返回的数据。
+
+    '
+  prompt_type: simple
+  retriever_resource:
+    enabled: false
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form: []
+version: 0.6.0

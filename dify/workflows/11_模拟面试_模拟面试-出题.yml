@@ -1,0 +1,770 @@
+app:
+  description: 按知识点掌握度过滤后，一次返回一道题
+  icon: 🎯
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: workflow
+  name: 模拟面试-出题
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1810000001-source-1810000002-target
+      selected: false
+      source: '1810000001'
+      sourceHandle: source
+      target: '1810000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1810000002-source-1810000003-target
+      selected: false
+      source: '1810000002'
+      sourceHandle: source
+      target: '1810000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1810000003-source-1810000004-target
+      selected: false
+      source: '1810000003'
+      sourceHandle: source
+      target: '1810000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1810000004-source-1810000005-target
+      selected: false
+      source: '1810000004'
+      sourceHandle: source
+      target: '1810000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 用户ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: user_id
+        - label: 岗位记录ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: job_id
+        - label: 岗位能力ID列表
+          max_length: 500
+          options: []
+          required: true
+          type: paragraph
+          variable: ability_ids
+        - label: 当前能力ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: ability_id
+        - label: 换一个知识点
+          max_length: 1000
+          options: []
+          required: true
+          type: paragraph
+          variable: excluded_kp_ids
+        - label: 本次已出过的题目
+          max_length: 4000
+          options: []
+          required: true
+          type: paragraph
+          variable: asked_question_ids
+        - label: 结束面试
+          max_length: 32
+          options: []
+          required: false
+          type: text-input
+          variable: switch_from
+        - label: 换一个能力
+          max_length: 32
+          options: []
+          required: false
+          type: text-input
+          variable: prefer_ability_id
+      height: 291
+      id: '1810000001'
+      position:
+        x: 58.33333333333337
+        y: 296.88241572783977
+      positionAbsolute:
+        x: 58.33333333333337
+        y: 296.88241572783977
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nimport json\n\n\ndef main(user_id, job_id, ability_ids) -> dict:\n    def fail(msg):\n        return {\"ok\": \"0\", \"error\": msg, \"sql\": \"SELECT 1\"}\n\n    try:\n        uid = int(str(user_id).strip())\n        jid = int(str(job_id).strip())\n    except Exception:\n        return fail(\"user_id / job_id 必须是数字\")\n\n    raw = ability_ids\n    if isinstance(raw, str):\n        s = raw.strip()\n        try:\n            v = json.loads(s)\n            raw = v if isinstance(v, list) else [v]\n        except Exception:\n            raw = [x for x in s.replace(\"，\", \",\").split(\",\") if x.strip()]\n    if isinstance(raw, (int, float)):\n        raw = [raw]\n    if not isinstance(raw, list):\n        return fail(\"ability_ids 格式不对\")\n    ids = []\n    for x in raw:\n        try:\n            v = int(x)\n        except Exception:\n            continue\n        if v > 0 and v not in ids:\n            ids.append(v)\n    if not ids:\n        return fail(\"该岗位没有可用能力\")\n\n\
+          \    in_list = \",\".join(str(i) for i in ids)\n    sql = (\n        \"SELECT a.id AS ability_id, a.name AS ability_name, kp.kp_id, kp.kp_name, \"\n        \"q.question_id, q.question_title, \"\n        \"(SELECT COUNT(*) FROM ia_practice_record p WHERE p.user_id = %d AND p.job_id = %d \"\n        \" AND p.question_id IN (SELECT question_id FROM ia_question WHERE kp_id = kp.kp_id)) AS done_cnt, \"\n        \"(SELECT COALESCE(SUM(p.weight),0) FROM ia_practice_record p WHERE p.user_id = %d AND p.job_id = %d \"\n        \" AND p.question_id IN (SELECT question_id FROM ia_question WHERE kp_id = kp.kp_id)) AS w_sum, \"\n        \"(SELECT COUNT(*) FROM ia_question q2 WHERE q2.kp_id = kp.kp_id) AS bank_cnt \"\n        \"FROM ia_knowledge_point kp \"\n        \"JOIN ability a ON a.id = kp.ability_id \"\n        \"LEFT JOIN ia_question q ON q.kp_id = kp.kp_id \"\n        \"WHERE a.id IN (%s) \"\n        \"ORDER BY a.id, kp.kp_id, q.question_id\"\n    ) % (uid, jid, uid, jid, in_list)\n\
+          \    return {\"ok\": \"1\", \"error\": \"\", \"sql\": sql}\n"
+        code_language: python3
+        desc: 一次取回知识点状态与题目
+        outputs:
+          error:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: string
+          sql:
+            children: null
+            type: string
+        selected: false
+        title: 拼查询SQL
+        type: code
+        variables:
+        - value_selector:
+          - '1810000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '1810000001'
+          - job_id
+          variable: job_id
+        - value_selector:
+          - '1810000001'
+          - ability_ids
+          variable: ability_ids
+      height: 80
+      id: '1810000002'
+      position:
+        x: 380
+        y: 300
+      positionAbsolute:
+        x: 380
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 知识点掌握度 + 题库
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          max: null
+          min: null
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          max: null
+          min: null
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          max: null
+          min: null
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          max: null
+          min: null
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          max: null
+          min: null
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          max: null
+          min: null
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          max: null
+          min: null
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          max: null
+          min: null
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host:
+            type: constant
+            value: <YOUR_MYSQL_HOST>
+          db_name:
+            type: constant
+            value: Interview_Assistant
+          db_password:
+            type: constant
+            value: <YOUR_DB_PASSWORD>
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: constant
+            value: charset=utf8mb4
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: constant
+            value: <YOUR_DB_USER>
+          query_sql:
+            type: mixed
+            value: '{{#1810000002.sql#}}'
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=e40597f0-0559-4aad-973a-933858c34115&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_type: builtin
+        selected: false
+        title: 查知识点状态
+        tool_configurations:
+          output_format:
+            type: constant
+            value: json
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: <YOUR_MYSQL_HOST>
+          db_name:
+            type: constant
+            value: job_parser
+          db_password:
+            type: constant
+            value: <YOUR_DB_PASSWORD>
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: constant
+            value: charset=utf8mb4
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: constant
+            value: <YOUR_DB_USER>
+          query_sql:
+            type: mixed
+            value: '{{#1810000002.sql#}}'
+        type: tool
+      height: 116
+      id: '1810000003'
+      position:
+        x: 700
+        y: 300
+      positionAbsolute:
+        x: 700
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nimport json\n\n\ndef main(rows_raw, user_id, job_id, ability_ids, ability_id, excluded_kp_ids, asked_question_ids, switch_from, prefer_ability_id) -> dict:\n    def out(status=\"ok\", notice=\"\", aid=0, aname=\"\", kp=0, kpname=\"\",\n            qid=0, qtitle=\"\", done=0, bank=0, msg=\"\"):\n        return {\"ok\": \"1\" if status != \"error\" else \"0\", \"status\": status, \"notice\": notice,\n                \"ability_id\": str(aid), \"ability_name\": aname, \"kp_id\": str(kp),\n                \"kp_name\": kpname, \"question_id\": str(qid), \"question_title\": qtitle,\n                \"kp_done\": str(done), \"kp_bank\": str(bank), \"error\": msg}\n\n    def load_list(x):\n        if isinstance(x, list):\n            return [str(i) for i in x]\n        if isinstance(x, str):\n            s = x.strip()\n            if not s:\n                return []\n            try:\n                v = json.loads(s)\n                if isinstance(v, list):\n                   \
+          \ return [str(i) for i in v]\n            except Exception:\n                pass\n            return [t.strip() for t in s.replace(\"，\", \",\").split(\",\") if t.strip()]\n        return []\n\n    def flatten(x):\n        out = []\n        if isinstance(x, str):\n            try:\n                x = json.loads(x)\n            except Exception:\n                return []\n        if isinstance(x, dict):\n            for k in (\"records\", \"json\", \"rows\", \"data\", \"result\", \"list\"):\n                if isinstance(x.get(k), list):\n                    return flatten(x[k])\n            return []\n        if isinstance(x, list):\n            for it in x:\n                if isinstance(it, dict) and isinstance(it.get(\"records\"), list):\n                    out.extend(flatten(it[\"records\"]))\n                elif isinstance(it, dict):\n                    out.append(it)\n                else:\n                    out.extend(flatten(it))\n        return out\n\n    rows\
+          \ = flatten(rows_raw)\n\n    excluded = set(load_list(excluded_kp_ids))\n    asked = set(load_list(asked_question_ids))\n    cur = 0\n    try:\n        cur = int(str(ability_id).strip())\n    except Exception:\n        cur = 0\n\n    # 主动「换个能力」时，前端把刚离开的能力传进来，选能力时必须排除它\n    leave = 0\n    try:\n        leave = int(str(switch_from).strip())\n    except Exception:\n        leave = 0\n\n    # 用户点名要练某个能力（如「切换到 MySQL」）时，优先去这个能力\n    prefer = 0\n    try:\n        prefer = int(str(prefer_ability_id).strip())\n    except Exception:\n        prefer = 0\n\n    ab_order, abs_map = [], {}\n    for r in rows:\n        try:\n            aid = int(r.get(\"ability_id\"))\n            kpid = int(r.get(\"kp_id\"))\n        except Exception:\n            continue\n        if aid not in abs_map:\n            abs_map[aid] = {\"ability_id\": aid, \"ability_name\": str(r.get(\"ability_name\") or \"\"), \"kps\": {}}\n            ab_order.append(aid)\n        ab = abs_map[aid]\n        if kpid not in ab[\"\
+          kps\"]:\n            ab[\"kps\"][kpid] = {\"kp_id\": kpid, \"kp_name\": str(r.get(\"kp_name\") or \"\"),\n                               \"done\": int(float(r.get(\"done_cnt\") or 0)),\n                               \"w\": float(r.get(\"w_sum\") or 0),\n                               \"bank\": int(r.get(\"bank_cnt\") or 0),\n                               \"qs\": []}\n        qid = r.get(\"question_id\")\n        if qid:\n            ab[\"kps\"][kpid][\"qs\"].append({\"question_id\": int(qid),\n                                          \"title\": str(r.get(\"question_title\") or \"\")})\n\n    def mastery(kp):\n        return (kp[\"w\"] / kp[\"done\"] * 100.0) if kp[\"done\"] > 0 else 0.0\n\n    def kp_ok(kp):\n        return not (kp[\"done\"] >= 5 and mastery(kp) > 90)\n\n    def unasked(kp):\n        return [q for q in kp[\"qs\"] if str(q[\"question_id\"]) not in asked]\n\n    def has_eligible(ab):\n        for kp in ab[\"kps\"].values():\n            if str(kp[\"kp_id\"]) in\
+          \ excluded:\n                continue\n            if kp_ok(kp) and unasked(kp):\n                return True\n        return False\n\n    def ab_done(ab):\n        return sum(k[\"done\"] for k in ab[\"kps\"].values())\n\n    def ab_mastery(ab):\n        d = ab_done(ab)\n        return (sum(k[\"w\"] for k in ab[\"kps\"].values()) / d * 100.0) if d else 0.0\n\n    if not ab_order:\n        return out(\"no_ability\", msg=\"该岗位暂无可练习的知识点\")\n\n    # 选能力\n    def pick_ability():\n        others = [a for a in ab_order if a not in (cur, leave) and has_eligible(abs_map[a])]\n        half = [a for a in others if ab_done(abs_map[a]) > 0]\n        if half:\n            return sorted(half, key=lambda a: (ab_mastery(abs_map[a]), a))[0]\n        fresh = [a for a in others if ab_done(abs_map[a]) == 0]\n        if fresh:\n            return fresh[0]\n        return 0\n\n    notice = \"\"\n    switched = False\n    prefer_missed = False\n    target_ab = 0\n    if leave:\n        if prefer and prefer\
+          \ != leave and prefer in abs_map and has_eligible(abs_map[prefer]):\n            target_ab = prefer\n            switched = True\n            notice = \"已为你切换到「%s」能力\" % abs_map[prefer][\"ability_name\"]\n        elif prefer:\n            prefer_missed = True\n    elif cur in abs_map and has_eligible(abs_map[cur]):\n        target_ab = cur\n\n    if not target_ab:\n        nxt = pick_ability()\n        if not nxt:\n            if leave and leave in abs_map and has_eligible(abs_map[leave]):\n                target_ab = leave\n                switched = True\n                notice = \"这个岗位目前只有这一个能力可练，继续为你出题\"\n            else:\n                return out(\"all_done\", notice=\"该岗位要求的技能已全部复习完成\")\n        else:\n            if leave:\n                notice = ((\"该能力暂无可练习题，已为你切换到「%s」能力\" if prefer_missed\n                           else \"已为你切换到「%s」能力\") % abs_map[nxt][\"ability_name\"])\n            elif cur and cur in abs_map:\n                old = abs_map[cur]\n            \
+          \    all_mastered = all(not kp_ok(k) for k in old[\"kps\"].values())\n                notice = (\"该能力所有知识点已复习完，已为你切换到「%s」能力\" % abs_map[nxt][\"ability_name\"]) \\\n                    if all_mastered else (\"该能力题库已经练完，已为你切换到「%s」能力\" % abs_map[nxt][\"ability_name\"])\n            switched = True\n            target_ab = nxt\n\n    ab = abs_map[target_ab]\n    cands = [k for k in ab[\"kps\"].values()\n             if str(k[\"kp_id\"]) not in excluded and kp_ok(k) and unasked(k)]\n    # 进行中的知识点优先\n    cands.sort(key=lambda k: (0 if k[\"done\"] > 0 else 1, k[\"kp_id\"]))\n    if not cands:\n        return out(\"all_done\", notice=\"该岗位要求的技能已全部复习完成\")\n\n    kp = cands[0]\n    if not switched:\n        active = [k for k in ab[\"kps\"].values() if k[\"done\"] > 0]\n        active.sort(key=lambda k: (0 if kp_ok(k) else 1, -k[\"done\"], k[\"kp_id\"]))\n        prev = active[0] if active else None\n        if prev and prev[\"kp_id\"] != kp[\"kp_id\"]:\n            if str(prev[\"kp_id\"\
+          ]) in excluded:\n                notice = \"已跳过这个知识点，继续下一个知识点\"\n            elif not kp_ok(prev):\n                notice = \"这个知识点已经掌握了，继续下一个知识点\"\n            elif not unasked(prev):\n                notice = \"该知识点题库已经练完，给你换一个知识点\"\n\n    q = unasked(kp)[0]\n    return out(\"ok\", notice, ab[\"ability_id\"], ab[\"ability_name\"], kp[\"kp_id\"], kp[\"kp_name\"],\n               q[\"question_id\"], q[\"title\"], kp[\"done\"], kp[\"bank\"])\n"
+        code_language: python3
+        desc: 过滤达标/排除/题库耗尽，选出下一题
+        outputs:
+          ability_id:
+            children: null
+            type: string
+          ability_name:
+            children: null
+            type: string
+          error:
+            children: null
+            type: string
+          kp_bank:
+            children: null
+            type: string
+          kp_done:
+            children: null
+            type: string
+          kp_id:
+            children: null
+            type: string
+          kp_name:
+            children: null
+            type: string
+          notice:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: string
+          question_id:
+            children: null
+            type: string
+          question_title:
+            children: null
+            type: string
+          status:
+            children: null
+            type: string
+        selected: true
+        title: 决策选题
+        type: code
+        variables:
+        - value_selector:
+          - '1810000003'
+          - json
+          variable: rows_raw
+        - value_selector:
+          - '1810000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '1810000001'
+          - job_id
+          variable: job_id
+        - value_selector:
+          - '1810000001'
+          - ability_ids
+          variable: ability_ids
+        - value_selector:
+          - '1810000001'
+          - ability_id
+          variable: ability_id
+        - value_selector:
+          - '1810000001'
+          - excluded_kp_ids
+          variable: excluded_kp_ids
+        - value_selector:
+          - '1810000001'
+          - asked_question_ids
+          variable: asked_question_ids
+        - value_selector:
+          - '1810000001'
+          - switch_from
+          variable: switch_from
+        - value_selector:
+          - '1810000001'
+          - prefer_ability_id
+          variable: prefer_ability_id
+      height: 80
+      id: '1810000004'
+      position:
+        x: 1020
+        y: 300
+      positionAbsolute:
+        x: 1020
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1810000004'
+          - ok
+          variable: ok
+        - value_selector:
+          - '1810000004'
+          - status
+          variable: status
+        - value_selector:
+          - '1810000004'
+          - notice
+          variable: notice
+        - value_selector:
+          - '1810000004'
+          - ability_id
+          variable: ability_id
+        - value_selector:
+          - '1810000004'
+          - ability_name
+          variable: ability_name
+        - value_selector:
+          - '1810000004'
+          - kp_id
+          variable: kp_id
+        - value_selector:
+          - '1810000004'
+          - kp_name
+          variable: kp_name
+        - value_selector:
+          - '1810000004'
+          - question_id
+          variable: question_id
+        - value_selector:
+          - '1810000004'
+          - question_title
+          variable: question_title
+        - value_selector:
+          - '1810000004'
+          - kp_done
+          variable: kp_done
+        - value_selector:
+          - '1810000004'
+          - kp_bank
+          variable: kp_bank
+        - value_selector:
+          - '1810000004'
+          - error
+          variable: error
+        selected: false
+        title: 结束
+        type: end
+      height: 374
+      id: '1810000005'
+      position:
+        x: 1340
+        y: 300
+      positionAbsolute:
+        x: 1340
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        author: itls
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"决策规则：","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1796218923578'
+      position:
+        x: 1025.1386054738364
+        y: 441.5605569865356
+      positionAbsolute:
+        x: 1025.1386054738364
+        y: 441.5605569865356
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    viewport:
+      x: -417.54501785105026
+      y: -7.331931265204787
+      zoom: 0.6892190129982212
+  rag_pipeline_variables: []

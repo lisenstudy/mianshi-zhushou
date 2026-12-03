@@ -1,0 +1,266 @@
+app:
+  description: 接收岗位截图，输出结构化 JSON 供后端入库
+  icon: 🗂️
+  icon_background: '#DCFCE7'
+  icon_type: emoji
+  mode: workflow
+  name: 岗位截图解析-API版
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 4
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: 1796200000001-source-1796200000002-target
+      source: '1796200000001'
+      sourceHandle: source
+      target: '1796200000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: llm
+        targetType: code
+      id: 1796200000002-source-1796200000003-target
+      source: '1796200000002'
+      sourceHandle: source
+      target: '1796200000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: end
+      id: 1796200000003-source-1796200000004-target
+      source: '1796200000003'
+      sourceHandle: source
+      target: '1796200000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 接收一张或多张招聘岗位截图
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .JPG
+          - .JPEG
+          - .PNG
+          - .GIF
+          - .WEBP
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 岗位截图
+          max_length: 4
+          required: true
+          type: file-list
+          variable: files
+      height: 137
+      id: '1796200000001'
+      position:
+        x: 30
+        y: 300
+      positionAbsolute:
+        x: 30
+        y: 300
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 视觉模型读取截图，输出严格 JSON 数组
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-vl-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: sys-json-extract
+          role: system
+          text: '你是一个岗位信息提取专家。用户会上传一张或多张招聘岗位的截图。请仔细观察每张截图，提取结构化信息。
+
+
+            对每张截图，提取以下字段：
+
+            - job_title：岗位名称（如“Java全栈工程师”）
+
+            - salary_range：薪资范围，保留原文（如“17-25K·13薪”）
+
+            - location：工作地点（如“深圳”）
+
+            - experience_requirement：工作年限要求（如“3-5年”）
+
+            - education_requirement：学历要求（如“本科”）
+
+            - skills：技能标签数组（截图中以标签形式展示的技能，如 ["Java","MySQL"]）
+
+            - responsibilities：岗位职责数组（逐条）
+
+            - requirements：任职要求数组（逐条）
+
+
+            输出要求：
+
+            1. 严格输出一个 JSON 数组，每张截图对应一个对象，顺序与截图顺序一致。
+
+            2. 不要输出任何其他文字，不要使用 markdown 代码块。
+
+            3. 字段缺失或看不清时，字符串用空字符串、数组用空数组，严禁编造。
+
+
+            输出示例：
+
+            [{"job_title":"Java全栈工程师","salary_range":"17-25K·13薪","location":"深圳","experience_requirement":"3-5年","education_requirement":"本科","skills":["Java","MySQL","Redis"],"responsibilities":["负责核心系统开发"],"requirements":["本科及以上学历"]}]
+
+            '
+        - id: user-json-extract
+          role: user
+          text: '请分析我上传的岗位截图，按系统要求输出 JSON 数组。
+
+            '
+        selected: false
+        title: 结构化提取
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1796200000001'
+            - files
+          enabled: true
+      height: 132
+      id: '1796200000002'
+      position:
+        x: 334
+        y: 300
+      positionAbsolute:
+        x: 334
+        y: 300
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(raw_text: str) -> dict:\n    text = (raw_text or \"\").strip()\n    # 去掉 markdown 代码块包裹\n    text = re.sub(r\"^```json\\s*\", \"\", text, flags=re.IGNORECASE)\n    text = re.sub(r\"^```\\s*\", \"\", text)\n    text = re.sub(r\"\\s*```$\", \"\", text).strip()\n    # 提取首个 JSON 数组片段\n    start = text.find(\"[\")\n    end = text.rfind(\"]\")\n    if start >= 0 and end > start:\n        text = text[start:end + 1]\n    try:\n        data = json.loads(text)\n        if not isinstance(data, list):\n            data = [data]\n    except Exception:\n        data = []\n\n    def as_list(value):\n        if isinstance(value, list):\n            return [str(x).strip() for x in value if str(x).strip()]\n        if isinstance(value, str) and value.strip():\n            return [s.strip() for s in re.split(r\"[\\n;；]\", value) if s.strip()]\n        return []\n\n    records = []\n    for item in data:\n        if not isinstance(item, dict):\n            continue\n\
+          \        records.append({\n            \"job_title\": str(item.get(\"job_title\") or \"\").strip(),\n            \"salary_range\": str(item.get(\"salary_range\") or \"\").strip(),\n            \"location\": str(item.get(\"location\") or \"\").strip(),\n            \"experience_requirement\": str(item.get(\"experience_requirement\") or \"\").strip(),\n            \"education_requirement\": str(item.get(\"education_requirement\") or \"\").strip(),\n            \"skills\": as_list(item.get(\"skills\")),\n            \"responsibilities\": as_list(item.get(\"responsibilities\")),\n            \"requirements\": as_list(item.get(\"requirements\")),\n        })\n\n    return {\n        \"records_json\": json.dumps(records, ensure_ascii=False),\n        \"job_count\": len(records),\n    }\n"
+        code_language: python3
+        desc: 容错解析 LLM 输出，规范化为记录数组
+        outputs:
+          job_count:
+            children: null
+            type: number
+          records_json:
+            children: null
+            type: string
+        selected: true
+        title: 解析校验
+        type: code
+        variables:
+        - value_selector:
+          - '1796200000002'
+          - text
+          variable: raw_text
+      height: 80
+      id: '1796200000003'
+      position:
+        x: 638
+        y: 300
+      positionAbsolute:
+        x: 638
+        y: 300
+      selected: true
+      type: custom
+      width: 242
+    - data:
+        desc: 输出结构化记录与数量
+        outputs:
+        - value_selector:
+          - '1796200000003'
+          - records_json
+          variable: records_json
+        - value_selector:
+          - '1796200000003'
+          - job_count
+          variable: job_count
+        selected: false
+        title: 结束
+        type: end
+      height: 142
+      id: '1796200000004'
+      position:
+        x: 942
+        y: 300
+      positionAbsolute:
+        x: 942
+        y: 300
+      type: custom
+      width: 242
+    viewport:
+      x: -17
+      y: -75
+      zoom: 0.9
+  rag_pipeline_variables: []

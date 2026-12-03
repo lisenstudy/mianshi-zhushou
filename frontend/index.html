@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面试综合助手</title>
+  <link rel="stylesheet" href="/style.css?v=20261203b" />
+</head>
+<body>
+  <div class="layout">
+    <!-- ============ 侧边栏 ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">🎯</span>
+        <span class="logo-text">面试综合助手<small>AI Interview Copilot</small></span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-group-label">工作台</div>
+        <div class="menu-item active" data-module="profile">
+          <span class="menu-icon">🧭</span>
+          <span>能力画像</span>
+        </div>
+        <div class="menu-item" data-module="jobs">
+          <span class="menu-icon">🗂️</span>
+          <span>岗位列表</span>
+        </div>
+        <div class="menu-item" data-module="studyplan">
+          <span class="menu-icon">📅</span>
+          <span>制定学习计划</span>
+        </div>
+        <div class="menu-item" data-module="resume">
+          <span class="menu-icon">📝</span>
+          <span>生成简历与优化</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" id="avatar">?</div>
+        <div class="user-meta">
+          <div class="user-name" id="userName">加载中…</div>
+          <div class="user-status">已登录</div>
+        </div>
+        <button class="logout-btn" id="logoutBtn" title="退出登录">退出</button>
+      </div>
+    </aside>
+
+    <!-- ============ 主内容区 ============ -->
+    <div class="main-area">
+      <div class="page-head">
+        <div class="page-head-main">
+          <div class="page-eyebrow"><span class="eyebrow-dot"></span> AI 求职工作台</div>
+          <h1 class="page-title" id="pageTitle">能力画像</h1>
+          <p class="page-desc" id="pageDesc">上传简历或输入自我介绍，AI 识别你的能力并持久化；选择目标岗位后生成 5 个推荐就业方向</p>
+        </div>
+        <div class="page-head-right">
+          <span class="head-chip">✦ 智能驱动</span>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- ===== 岗位列表 ===== -->
+        <div class="panel" id="panel-jobs">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-title">岗位列表</h2>
+                <p class="card-sub" id="jobsSub">加载中…</p>
+              </div>
+              <button class="btn" id="openUploadBtn">＋ 新增解析</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>岗位名称</th>
+                    <th>公司</th>
+                    <th>薪资</th>
+                    <th>地点</th>
+                    <th>经验</th>
+                    <th>学历</th>
+                    <th>技能</th>
+                    <th>岗位链接</th>
+                    <th>已预约面试</th>
+                    <th>一面通过</th>
+                    <th>面试通过</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                    <th class="review-col">模拟练习</th>
+                    <th class="review-col">掌握报告</th>
+                  </tr>
+                </thead>
+                <tbody id="jobsTbody">
+                  <tr><td colspan="16" class="empty">加载中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 能力画像 ===== -->
+        <div class="panel active" id="panel-profile">
+          <div class="card">
+            <h2 class="card-title">简历解析 · 能力画像</h2>
+            <p class="card-sub">上传简历或输入一段自我介绍，AI 识别你现有的能力并持久化；再选择目标岗位，生成 5 个推荐就业方向</p>
+
+            <div class="profile-input-grid">
+              <div class="profile-input-col">
+                <label class="form-label">上传简历（PDF / Word(.docx) / txt）</label>
+                <button class="btn btn-ghost" id="resumeUploadBtn">📄 选择简历文件</button>
+                <input type="file" id="resumeFile" accept=".pdf,.docx,.txt,.md" hidden />
+                <div class="form-hint" id="resumeHint">支持 PDF、Word(.docx)、txt、md，最大 10MB；旧版 .doc 请先另存为 .docx</div>
+              </div>
+              <div class="profile-input-col">
+                <label class="form-label">或输入一段自我介绍</label>
+                <textarea id="abilityDesc" class="form-textarea" rows="3"
+                          placeholder="例如：我有 3 年 Java 后端开发经验，熟悉 Spring Boot、MySQL、Redis，做过微服务项目…"></textarea>
+                <div class="action-row" style="margin-top:10px">
+                  <button class="btn" id="analyzeDescBtn">解析文字描述</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="loading" id="profileLoading">
+              <div class="spinner"></div>
+              <span id="profileLoadingText">AI 正在分析，请稍候（约 5-15 秒）…</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-title">我的能力</h2>
+                <p class="card-sub" id="abilitySub">加载中…</p>
+              </div>
+            </div>
+            <div class="skill-chips" id="abilityTags"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-title">目标岗位（选择 1-3 个）</h2>
+                <p class="card-sub">用于计算能力覆盖率，并作为推荐方向的锚点</p>
+              </div>
+              <button class="btn" id="savePickBtn">保存目标岗位</button>
+            </div>
+            <div class="job-pick-grid" id="jobPickGrid"></div>
+            <div class="count-hint" id="pickHint" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-title">推荐就业方向</h2>
+                <p class="card-sub" id="recSub">根据你的能力与目标岗位计算覆盖率</p>
+              </div>
+              <button class="btn" id="genRecBtn">生成推荐方向</button>
+            </div>
+            <div id="recList"></div>
+          </div>
+        </div>
+
+        <!-- ===== 生成简历与优化 ===== -->
+        <div class="panel" id="panel-resume">
+          <div class="card chat-card">
+            <div class="chat-head">
+              <h2 class="card-title">生成简历与优化</h2>
+              <p class="card-sub">上传简历文件可优化现有简历；直接描述岗位与经历可从零生成一份简历</p>
+            </div>
+            <div class="chat-body" id="resumeChatBody">
+              <div class="chat-welcome">
+                <div class="chat-welcome-icon">📝</div>
+                <div>请上传你将要优化的简历文件，或者描述想要应聘的岗位名称及所学知识，我会帮助你生成简历</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="chat-file-chip" id="resumeFileChip" style="display:none">
+                <span id="resumeFileChipName"></span>
+                <button class="chip-remove" id="resumeFileChipRemove" title="移除">✕</button>
+              </div>
+              <div class="resume-target-row">
+                <span class="resume-target-label">🎯 目标岗位</span>
+                <input type="text" id="resumeTargetRole" class="form-input resume-target-input"
+                       placeholder="例如：NLP 算法工程师 / Java 后端开发工程师（优化简历时必填）" />
+              </div>
+              <textarea id="resumeChatInput" class="form-textarea" rows="3"
+                        placeholder="例如：帮我优化这份简历，我要应聘 Java 后端开发工程师；或：我想应聘 AI 应用开发工程师，我会 Python、PyTorch…"></textarea>
+              <div class="chat-actions">
+                <button class="btn btn-ghost" id="resumeChatUploadBtn">📎 上传简历</button>
+                <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt,.md" hidden />
+                <button class="btn" id="resumeSendBtn">发送</button>
+                <span class="count-hint" id="resumeChatStatus"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 题库练习 ===== -->
+        <div class="panel" id="panel-exam">
+          <div class="card exam-today-card" id="examTodayCard" style="display:none">
+            <div class="exam-today-head">
+              <div class="exam-today-head-main">
+                <div class="exam-today-eyebrow">📅 今日学习计划</div>
+                <div class="exam-today-job" id="examTodayJob">-</div>
+                <div class="exam-today-topic" id="examTodayTopic">-</div>
+              </div>
+              <div class="exam-today-badges">
+                <span class="exam-today-day" id="examTodayDay">Day 1</span>
+                <span class="exam-today-status" id="examTodayStatus">待开始</span>
+              </div>
+            </div>
+            <div class="exam-today-body">
+              <div class="exam-today-block">
+                <div class="exam-today-label">学习目标</div>
+                <div class="exam-today-note" id="examTodayNote">-</div>
+              </div>
+              <div class="exam-today-block">
+                <div class="exam-today-label">今日任务</div>
+                <div class="exam-today-task" id="examTodayTask">-</div>
+              </div>
+            </div>
+            <div class="exam-today-progress-row">
+              <div class="exam-today-progress-text" id="examTodayProgressText">今日题目：已完成 0 / 0 题</div>
+              <div class="exam-today-bar"><div class="exam-today-bar-fill" id="examTodayBar"></div></div>
+            </div>
+          </div>
+          <div class="card chat-card">
+            <div class="chat-head">
+              <h2 class="card-title">题库练习 · 10 天每日一问</h2>
+              <p class="card-sub">先发目标岗位与学习进度，生成 10 天学习计划并从题库抽一道今日题；作答后自动四维批改，答错写入错题本</p>
+            </div>
+            <div class="plan-practice-banner" id="examPlanBanner" style="display:none">
+              <span id="examPlanBannerText"></span>
+              <div class="plan-banner-actions">
+                <button class="btn btn-ghost" id="examPlanNextBtn" style="display:none">下一题</button>
+                <button class="btn btn-ghost" id="examPlanExitBtn">返回学习计划</button>
+              </div>
+            </div>
+            <div class="chat-body" id="examChatBody">
+              <div class="chat-welcome">
+                <div class="chat-welcome-icon">📚</div>
+                <div>直接输入「目标岗位：… 学习进度：…」开始题库练习；也可以从「制定学习计划」的某一天点「开启今日练习」进入当天的计划练习。</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="chat-file-chip" id="examFileChip" style="display:none">
+                <span id="examFileChipName"></span>
+                <button class="chip-remove" id="examFileChipRemove" title="移除">✕</button>
+              </div>
+              <textarea id="examChatInput" class="form-textarea" rows="3"
+                        placeholder="目标岗位：Java 后端开发工程师&#10;学习进度：会 Java 基础，不熟悉 Spring&#10;（作答时）用户作答：……"></textarea>
+              <div class="chat-actions">
+                <button class="btn btn-ghost" id="examUploadBtn">📎 上传题目/错题文件</button>
+                <input type="file" id="examFileInput" accept=".txt,.md,.pdf,.docx" hidden />
+                <button class="btn" id="examSendBtn">发送</button>
+                <span class="count-hint" id="examChatStatus"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 制定学习计划 ===== -->
+        <div class="panel" id="panel-studyplan">
+          <div class="card chat-card">
+            <div class="chat-head">
+              <h2 class="card-title">制定学习计划 · 7 天课表</h2>
+              <p class="card-sub">先查看推荐方向，回复序号或岗位名生成该岗位的 7 天学习计划；可为多个岗位分别生成，下方按岗位分组展示</p>
+            </div>
+            <div class="chat-body" id="studyChatBody">
+              <div class="chat-welcome">
+                <div class="chat-welcome-icon">📅</div>
+                <div>点击「📋 查看推荐岗位」或直接发送“制定学习计划”。<br>看到岗位列表后回复序号或岗位名称（如“5”或“Java”），我会生成 7 天学习计划并同步到系统。</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <div class="exam-quick-row">
+                <button class="btn btn-ghost" id="studyListBtn">📋 查看推荐岗位</button>
+                <button class="btn btn-ghost" id="studyPlanBtn">🧭 生成 7 天计划</button>
+                <span class="count-hint" id="studyChatStatus"></span>
+              </div>
+              <textarea id="studyChatInput" class="form-textarea" rows="3"
+                        placeholder="例如：制定学习计划；或回复岗位序号/名称（如 5 / Java）"></textarea>
+              <div class="chat-actions">
+                <button class="btn" id="studySendBtn">发送</button>
+                <span class="count-hint">可为不同岗位分别生成 7 天学习计划</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card study-days-card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-title">我的学习计划（按岗位）</h2>
+                <p class="card-sub" id="studyDaysSub">生成计划后，这里会按岗位列出每天的主题与完成状态</p>
+              </div>
+              <button class="btn btn-ghost" id="studyDaysRefreshBtn">刷新</button>
+            </div>
+            <div id="studyJobTabs" class="study-job-tabs" style="display:none"></div>
+            <div id="studyDaysList" class="study-days-list">
+              <div class="empty">还没有学习计划，先在上方生成一份 7 天计划</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 岗位详情 ===== -->
+        <div class="panel" id="panel-detail">
+          <div class="card">
+            <div class="detail-head">
+              <button class="btn btn-ghost" id="backToListBtn">← 返回列表</button>
+              <div class="detail-actions">
+                <button class="btn btn-ghost" id="detailEditBtn">编辑</button>
+                <button class="btn btn-danger-ghost" id="detailDeleteBtn">删除</button>
+              </div>
+            </div>
+            <div id="detailBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 新增解析弹窗 ============ -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-box upload-box">
+      <div class="modal-head">
+        <h3>新增解析</h3>
+        <button class="modal-close" id="uploadClose" title="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label class="form-label" for="jobUrlInput">岗位链接 <span class="req">*</span></label>
+          <input id="jobUrlInput" class="form-input" type="text"
+                 placeholder="请输入这个岗位的跳转链接" maxlength="500" />
+          <div class="form-hint">必填：粘贴该岗位在招聘网站上的详情页链接</div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">📤</div>
+          <div class="dropzone-text">点击选择图片，或将图片拖拽到此处</div>
+          <div class="dropzone-hint">最多 4 张 · 仅图片 · 单张 ≤ 10MB</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+
+        <div class="preview-grid" id="previewGrid"></div>
+
+        <div class="action-row">
+          <button class="btn" id="parseBtn" disabled>开始解析</button>
+          <button class="btn btn-ghost" id="clearBtn" style="display:none">清空</button>
+          <span class="count-hint" id="countHint"></span>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <span>AI 正在识别截图中的岗位信息，请稍候（约 10-30 秒）…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 编辑记录弹窗 ============ -->
+  <div class="modal" id="editModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>编辑岗位记录</h3>
+        <button class="modal-close" id="editClose" title="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-row">
+            <label class="form-label">岗位名称</label>
+            <input id="ed_job_title" class="form-input" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">公司名称</label>
+            <input id="ed_company" class="form-input" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">薪资范围</label>
+            <input id="ed_salary_range" class="form-input" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">工作地点</label>
+            <input id="ed_location" class="form-input" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">工作年限要求</label>
+            <input id="ed_experience_requirement" class="form-input" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">学历要求</label>
+            <input id="ed_education_requirement" class="form-input" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">是否已预约面试</label>
+            <select id="ed_interview_scheduled" class="form-input">
+              <option value="否">否</option>
+              <option value="是">是</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">一面是否通过</label>
+            <select id="ed_first_round_passed" class="form-input">
+              <option value="否">否</option>
+              <option value="是">是</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">面试是否已通过</label>
+            <select id="ed_interview_passed" class="form-input">
+              <option value="否">否</option>
+              <option value="是">是</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">岗位链接</label>
+            <input id="ed_job_url" class="form-input" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">技能标签（逗号分隔）</label>
+          <input id="ed_skills" class="form-input" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">岗位职责（每行一条）</label>
+          <textarea id="ed_responsibilities" class="form-textarea" rows="4"></textarea>
+        </div>
+        <div class="form-row">
+          <label class="form-label">任职要求（每行一条）</label>
+          <textarea id="ed_requirements" class="form-textarea" rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="editCancel">取消</button>
+        <button class="btn" id="editSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 首次登录引导弹窗（强制） ============ -->
+  <div class="modal" id="onboardingModal">
+    <div class="modal-box onboarding-box">
+      <div class="modal-head">
+        <h3>👋 欢迎使用面试综合助手 · 先完成 3 步初始化</h3>
+      </div>
+      <div class="modal-body">
+        <div class="onb-steps">
+          <div class="onb-step active" data-step="1"><span class="onb-dot">1</span>选择目标岗位</div>
+          <div class="onb-step" data-step="2"><span class="onb-dot">2</span>录入你的能力</div>
+          <div class="onb-step" data-step="3"><span class="onb-dot">3</span>生成推荐方向</div>
+        </div>
+
+        <!-- Step 1：选择目标岗位 -->
+        <div class="onb-panel active" id="onbStep1">
+          <p class="form-hint">请选择 1-3 个你想投递的目标岗位（必选，用于计算能力覆盖率）</p>
+          <div class="job-pick-grid" id="onbJobGrid"></div>
+          <div class="count-hint" id="onbPickHint" style="margin-top:10px"></div>
+        </div>
+
+        <!-- Step 2：录入能力 -->
+        <div class="onb-panel" id="onbStep2">
+          <p class="form-hint">上传简历或输入一段自我介绍，AI 会识别你的能力并持久化保存（可多次录入，只增不减）</p>
+          <div class="profile-input-grid">
+            <div class="profile-input-col">
+              <label class="form-label">上传简历</label>
+              <button class="btn btn-ghost" id="onbResumeBtn">📄 选择简历文件</button>
+              <input type="file" id="onbResumeFile" accept=".pdf,.docx,.txt,.md" hidden />
+              <div class="form-hint" id="onbResumeHint">支持 PDF / Word(.docx) / txt / md；旧版 .doc 请先另存为 .docx</div>
+            </div>
+            <div class="profile-input-col">
+              <label class="form-label">或输入自我介绍</label>
+              <textarea id="onbAbilityDesc" class="form-textarea" rows="3"
+                        placeholder="例如：我有 3 年 Java 后端开发经验，熟悉 Spring Boot、MySQL、Redis…"></textarea>
+              <button class="btn" id="onbAnalyzeBtn" style="margin-top:8px">识别能力</button>
+            </div>
+          </div>
+          <div class="skill-chips" id="onbAbilityTags" style="margin-top:16px"></div>
+          <div class="loading" id="onbLoading">
+            <div class="spinner"></div>
+            <span id="onbLoadingText">AI 正在识别，请稍候…</span>
+          </div>
+        </div>
+
+        <!-- Step 3：生成推荐 -->
+        <div class="onb-panel" id="onbStep3">
+          <p class="form-hint">根据你的能力与目标岗位计算覆盖率，并补足到 5 个推荐就业方向</p>
+          <div class="action-row" style="margin-top:0;margin-bottom:14px">
+            <button class="btn" id="onbGenBtn">生成推荐方向</button>
+          </div>
+          <div id="onbRecList"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="onbPrevBtn" style="display:none">上一步</button>
+        <button class="btn" id="onbNextBtn">确认并继续</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片放大 -->
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="" /></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/vendor/markdown-it.min.js?v=20261202r"></script>
+  <script src="/app.js?v=20261203b"></script>
+</body>
+</html>

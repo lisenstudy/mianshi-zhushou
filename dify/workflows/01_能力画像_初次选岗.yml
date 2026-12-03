@@ -1,0 +1,296 @@
+app:
+  description: 用户从岗位清单里选 1-3 个目标岗位并落库
+  icon: 🧭
+  icon_background: '#DBEAFE'
+  icon_type: emoji
+  mode: workflow
+  name: 初次选岗
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 9000000001-source-9000000002-target
+      selected: false
+      source: '9000000001'
+      sourceHandle: source
+      target: '9000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 9000000002-source-9000000003-target
+      selected: false
+      source: '9000000002'
+      sourceHandle: source
+      target: '9000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 9000000003-source-9000000004-target
+      selected: false
+      source: '9000000003'
+      sourceHandle: source
+      target: '9000000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 9000000004-source-9000000005-target
+      selected: false
+      source: '9000000004'
+      sourceHandle: source
+      target: '9000000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 用户ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: user_id
+        - label: 目标岗位
+          max_length: 200
+          options: []
+          required: true
+          type: paragraph
+          variable: job_ids
+      height: 90
+      id: '9000000001'
+      position:
+        x: 60
+        y: 300
+      positionAbsolute:
+        x: 60
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\n\n\ndef main(user_id, job_ids) -> dict:\n    def fail(msg):\n        return {\"ok\": \"0\", \"error\": msg, \"job_ids\": \"\", \"count\": \"0\",\n                \"cleanup_sql\": \"SELECT 1\", \"insert_sql\": \"SELECT 1\"}\n\n    try:\n        uid = int(str(user_id).strip())\n    except Exception:\n        return fail(\"user_id 不合法，必须是数字\")\n\n    raw = job_ids\n    if isinstance(raw, str):\n        s = raw.strip()\n        s = re.sub(r\"```[a-zA-Z]*\", \"\", s).strip()\n        try:\n            raw = json.loads(s)\n        except Exception:\n            parts = [x for x in re.split(r\"[,，\\s;；]+\", s) if x.strip()]\n            raw = parts\n\n    if isinstance(raw, dict):\n        for k in (\"job_ids\", \"jobIds\", \"jobs\", \"ids\", \"job_id\"):\n            if isinstance(raw.get(k), list):\n                raw = raw[k]\n                break\n            if isinstance(raw.get(k), (int, str)):\n                raw = [raw[k]]\n                break\n\
+          \n    if not isinstance(raw, list):\n        return fail(\"岗位参数格式不对，应传 [1,3] 这样的数组\")\n\n    ids = []\n    for x in raw:\n        try:\n            v = int(str(x).strip())\n        except Exception:\n            continue\n        if v > 0 and v not in ids:\n            ids.append(v)\n\n    if len(ids) < 1:\n        return fail(\"至少选择 1 个目标岗位\")\n    if len(ids) > 3:\n        return fail(\"最多选择 3 个目标岗位，当前 %d 个\" % len(ids))\n\n    values = \",\".join(\"(%d,%d,0,'user_pick')\" % (uid, i) for i in ids)\n    insert_sql = (\n        \"INSERT INTO recommend_target (user_id, job_id, coverage_rate, source) VALUES \"\n        + values\n        + \" ON DUPLICATE KEY UPDATE coverage_rate = VALUES(coverage_rate), source = VALUES(source)\"\n    )\n    cleanup_sql = (\"DELETE FROM recommend_target WHERE user_id = %d AND source = 'user_pick'\"\n                   % uid)\n\n    return {\n        \"ok\": \"1\",\n        \"error\": \"\",\n        \"job_ids\": \",\".join(str(i) for i in ids),\n \
+          \       \"count\": str(len(ids)),\n        \"cleanup_sql\": cleanup_sql,\n        \"insert_sql\": insert_sql,\n    }\n"
+        code_language: python3
+        desc: 校验 1-3 个岗位，拼清理与写入语句
+        outputs:
+          cleanup_sql:
+            children: null
+            type: string
+          count:
+            children: null
+            type: string
+          error:
+            children: null
+            type: string
+          insert_sql:
+            children: null
+            type: string
+          job_ids:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: string
+        selected: false
+        title: 校验 + 生成落库SQL
+        type: code
+        variables:
+        - value_selector:
+          - '9000000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '9000000001'
+          - job_ids
+          variable: job_ids
+      height: 90
+      id: '9000000002'
+      position:
+        x: 380
+        y: 300
+      positionAbsolute:
+        x: 380
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 删掉该用户上次选的岗位
+        is_team_authorization: true
+        params:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: ''
+          query:
+            type: mixed
+            value: '{{#9000000002.cleanup_sql#}}'
+        plugin_id: hjlarry/database
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 清理旧选岗
+        tool_configurations:
+          format:
+            type: constant
+            value: json
+        tool_description: 在已存在的数据库中执行 SQL
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: ''
+          query:
+            type: mixed
+            value: '{{#9000000002.cleanup_sql#}}'
+        type: tool
+      height: 90
+      id: '9000000003'
+      position:
+        x: 700
+        y: 300
+      positionAbsolute:
+        x: 700
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 把本次选的岗位写进 recommend_target
+        is_team_authorization: true
+        params:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: ''
+          query:
+            type: mixed
+            value: '{{#9000000002.insert_sql#}}'
+        plugin_id: hjlarry/database
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 写入选岗
+        tool_configurations:
+          format:
+            type: constant
+            value: json
+        tool_description: 在已存在的数据库中执行 SQL
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: ''
+          query:
+            type: mixed
+            value: '{{#9000000002.insert_sql#}}'
+        type: tool
+      height: 90
+      id: '9000000004'
+      position:
+        x: 1020
+        y: 300
+      positionAbsolute:
+        x: 1020
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '9000000002'
+          - ok
+          variable: ok
+        - value_selector:
+          - '9000000002'
+          - error
+          variable: error
+        - value_selector:
+          - '9000000002'
+          - job_ids
+          variable: job_ids
+        - value_selector:
+          - '9000000002'
+          - count
+          variable: count
+        selected: false
+        title: 结束
+        type: end
+      height: 90
+      id: '9000000005'
+      position:
+        x: 1340
+        y: 300
+      positionAbsolute:
+        x: 1340
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.6
+  rag_pipeline_variables: []

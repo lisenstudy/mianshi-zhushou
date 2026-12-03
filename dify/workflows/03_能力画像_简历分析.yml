@@ -1,0 +1,399 @@
+app:
+  description: 上传 PDF/Word 简历，自动识别能力并写入用户能力表
+  icon: 🧭
+  icon_background: '#DBEAFE'
+  icon_type: emoji
+  mode: workflow
+  name: 简历分析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 9000000001-source-9000000002-target
+      selected: false
+      source: '9000000001'
+      sourceHandle: source
+      target: '9000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 9000000002-source-9000000003-target
+      selected: false
+      source: '9000000002'
+      sourceHandle: source
+      target: '9000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 9000000003-source-9000000006-target
+      selected: false
+      source: '9000000003'
+      sourceHandle: source
+      target: '9000000006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 9000000006-source-9000000007-target
+      selected: false
+      source: '9000000006'
+      sourceHandle: source
+      target: '9000000007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 9000000007-source-9000000008-target
+      selected: false
+      source: '9000000007'
+      sourceHandle: source
+      target: '9000000008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 9000000008-source-9000000009-target
+      selected: false
+      source: '9000000008'
+      sourceHandle: source
+      target: '9000000009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 用户ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: user_id
+        - allowed_file_extensions:
+          - .pdf
+          - .docx
+          - .doc
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          label: 简历文件
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: resume
+      height: 90
+      id: '9000000001'
+      position:
+        x: 60
+        y: 300
+      positionAbsolute:
+        x: 60
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '9000000001'
+        - resume
+      height: 90
+      id: '9000000002'
+      position:
+        x: 380
+        y: 300
+      positionAbsolute:
+        x: 380
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main() -> dict:\n    return {\"dict_text\": \"1|Java\\n2|Python\\n3|JavaScript\\n4|TypeScript\\n5|Go\\n6|C++\\n7|C\\n8|Kotlin\\n9|Swift\\n10|Shell\\n11|SQL\\n12|Scala\\n13|HTML/CSS\\n14|Vue\\n15|React\\n16|小程序开发\\n17|前端工程化\\n18|Node.js\\n19|跨端框架\\n20|移动端适配\\n21|可视化图表开发\\n22|Spring Boot\\n23|Spring Cloud\\n24|MyBatis\\n25|Dubbo\\n26|gRPC\\n27|Netty\\n28|Django\\n29|Flask\\n30|FastAPI\\n31|Gin\\n32|Redis\\n33|Kafka\\n34|RabbitMQ\\n35|RocketMQ\\n36|Nginx\\n37|MySQL\\n38|PostgreSQL\\n39|MongoDB\\n40|Elasticsearch\\n41|HBase\\n42|ClickHouse\\n43|向量数据库\\n44|对象存储\\n45|数据库设计与优化\\n46|Hadoop\\n47|Hive\\n48|Spark\\n49|Flink\\n50|数据建模\\n51|数据仓库分层\\n52|ETL 开发\\n53|数据质量治理\\n54|任务调度\\n55|机器学习\\n56|深度学习\\n57|推荐系统\\n58|自然语言处理\\n59|计算机视觉\\n60|大模型应用开发\\n61|Prompt 工程\\n62|RAG 检索增强\\n63|Agent 开发\\n64|模型微调\\n65|向量检索\\n66|Git\\n67|Linux 运维\\n68|Docker\\n69|Kubernetes\\n70|CI/CD\\n71|单元测试\\n72|自动化测试\\n73|代码规范与重构\\n74|系统设计\\n75|微服务架构\\n76|网络协议\\n77|操作系统原理\\n78|数据结构与算法\\n79|安全防护\\n80|数据分析方法\\n81|统计学\\\
+          n82|Pandas\\n83|数据可视化看板\\n84|A/B 测试\\n85|指标体系搭建\\n86|用户行为分析\\n87|需求分析\\n88|PRD 撰写\\n89|原型设计\\n90|Figma\\n91|交互设计\\n92|视觉设计\\n93|用户研究\\n94|产品规划\\n95|项目管理\\n96|沟通表达\\n97|团队协作\\n98|技术文档写作\\n99|问题拆解\\n100|跨部门推动\"}\n"
+        code_language: python3
+        desc: 把 100 条能力整理成 id|名称 的字典文本
+        outputs:
+          dict_text:
+            children: null
+            type: string
+        selected: false
+        title: 能力字典
+        type: code
+        variables: []
+      height: 90
+      id: '9000000003'
+      position:
+        x: 700
+        y: 300
+      positionAbsolute:
+        x: 700
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 从简历文本里挑出候选人具备的能力
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: qwen-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: s-9000000004
+          role: system
+          text: '你是能力识别助手。下面是能力字典的全部条目，格式为 id|能力名称：
+
+
+            {{#9000000003.dict_text#}}
+
+
+            任务：阅读候选人的简历文本，判断他确实具备哪些能力。
+
+
+            规则：
+
+            1. 只能从字典里选，输出的必须都是字典中存在的 id；字典里没有的能力直接忽略，不要编造。
+
+            2. 简历里写出的技能、在工作或项目经历中实际使用过的技术，都算具备。
+
+            3. 简历里写"熟悉/了解"的，也算具备，不用纠结熟练程度。
+
+            4. 教育背景里的课程，如果与字典条目对应，算具备。
+
+            5. 最多选 30 个，按重要程度从高到低排序。
+
+
+            只输出 JSON，不要任何解释，不要加代码块标记：
+
+            {"ability_ids":[1,22,37]}'
+        - id: u-9000000005
+          role: user
+          text: '{{#9000000002.text#}}'
+        selected: false
+        title: 抽取能力
+        type: llm
+        vision:
+          enabled: false
+      height: 90
+      id: '9000000006'
+      position:
+        x: 1020
+        y: 300
+      positionAbsolute:
+        x: 1020
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "NAME_MAP = {\"1\": \"Java\", \"2\": \"Python\", \"3\": \"JavaScript\", \"4\": \"TypeScript\", \"5\": \"Go\", \"6\": \"C++\", \"7\": \"C\", \"8\": \"Kotlin\", \"9\": \"Swift\", \"10\": \"Shell\", \"11\": \"SQL\", \"12\": \"Scala\", \"13\": \"HTML/CSS\", \"14\": \"Vue\", \"15\": \"React\", \"16\": \"小程序开发\", \"17\": \"前端工程化\", \"18\": \"Node.js\", \"19\": \"跨端框架\", \"20\": \"移动端适配\", \"21\": \"可视化图表开发\", \"22\": \"Spring Boot\", \"23\": \"Spring Cloud\", \"24\": \"MyBatis\", \"25\": \"Dubbo\", \"26\": \"gRPC\", \"27\": \"Netty\", \"28\": \"Django\", \"29\": \"Flask\", \"30\": \"FastAPI\", \"31\": \"Gin\", \"32\": \"Redis\", \"33\": \"Kafka\", \"34\": \"RabbitMQ\", \"35\": \"RocketMQ\", \"36\": \"Nginx\", \"37\": \"MySQL\", \"38\": \"PostgreSQL\", \"39\": \"MongoDB\", \"40\": \"Elasticsearch\", \"41\": \"HBase\", \"42\": \"ClickHouse\", \"43\": \"向量数据库\", \"44\": \"对象存储\", \"45\": \"数据库设计与优化\", \"46\": \"Hadoop\", \"47\": \"Hive\", \"48\": \"Spark\", \"49\": \"Flink\", \"50\"\
+          : \"数据建模\", \"51\": \"数据仓库分层\", \"52\": \"ETL 开发\", \"53\": \"数据质量治理\", \"54\": \"任务调度\", \"55\": \"机器学习\", \"56\": \"深度学习\", \"57\": \"推荐系统\", \"58\": \"自然语言处理\", \"59\": \"计算机视觉\", \"60\": \"大模型应用开发\", \"61\": \"Prompt 工程\", \"62\": \"RAG 检索增强\", \"63\": \"Agent 开发\", \"64\": \"模型微调\", \"65\": \"向量检索\", \"66\": \"Git\", \"67\": \"Linux 运维\", \"68\": \"Docker\", \"69\": \"Kubernetes\", \"70\": \"CI/CD\", \"71\": \"单元测试\", \"72\": \"自动化测试\", \"73\": \"代码规范与重构\", \"74\": \"系统设计\", \"75\": \"微服务架构\", \"76\": \"网络协议\", \"77\": \"操作系统原理\", \"78\": \"数据结构与算法\", \"79\": \"安全防护\", \"80\": \"数据分析方法\", \"81\": \"统计学\", \"82\": \"Pandas\", \"83\": \"数据可视化看板\", \"84\": \"A/B 测试\", \"85\": \"指标体系搭建\", \"86\": \"用户行为分析\", \"87\": \"需求分析\", \"88\": \"PRD 撰写\", \"89\": \"原型设计\", \"90\": \"Figma\", \"91\": \"交互设计\", \"92\": \"视觉设计\", \"93\": \"用户研究\", \"94\": \"产品规划\", \"95\": \"项目管理\", \"96\": \"沟通表达\", \"97\": \"团队协作\", \"98\": \"技术文档写作\", \"99\": \"问题拆解\", \"100\": \"跨部门推动\"}\n\n\ndef main(user_id:\
+          \ str, llm_output: str) -> dict:\n    import json\n    import re\n\n    def fail(msg):\n        return {\"ok\": \"0\", \"error\": msg, \"ability_ids\": \"\", \"ability_names\": \"\",\n                \"count\": \"0\", \"insert_sql\": \"SELECT 1\"}\n\n    try:\n        uid = int(str(user_id).strip())\n    except Exception:\n        return fail(\"user_id 不是合法数字\")\n\n    text = str(llm_output or \"\")\n    text = re.sub(r\"```[a-zA-Z]*\", \"\", text).strip()\n    m = re.search(r\"\\{[\\s\\S]*\\}\", text)\n    if not m:\n        return fail(\"模型没有返回 JSON\")\n    try:\n        obj = json.loads(m.group(0))\n    except Exception:\n        return fail(\"模型返回的 JSON 解析失败\")\n\n    raw = obj.get(\"ability_ids\") if isinstance(obj, dict) else None\n    if not isinstance(raw, list):\n        return fail(\"返回里没有 ability_ids 数组\")\n\n    ids = []\n    for x in raw:\n        try:\n            v = int(str(x).strip())\n        except Exception:\n            continue\n        if str(v) in NAME_MAP\
+          \ and v not in ids:\n            ids.append(v)\n\n    if not ids:\n        return fail(\"没有从简历里识别到任何能力\")\n\n    ids = ids[:30]\n    names = [NAME_MAP[str(i)] for i in ids]\n    joined = \",\".join(str(i) for i in ids)\n    insert_sql = (\"INSERT INTO user_ability (user_id, ability_id) VALUES \"\n                  + \",\".join(\"(%d,%d)\" % (uid, i) for i in ids)\n                  + \" ON DUPLICATE KEY UPDATE ability_id = VALUES(ability_id)\")\n\n    return {\n        \"ok\": \"1\",\n        \"error\": \"\",\n        \"ability_ids\": joined,\n        \"ability_names\": \"、\".join(names),\n        \"count\": str(len(ids)),\n        \"insert_sql\": insert_sql,\n    }\n"
+        code_language: python3
+        desc: 校验 id、还原能力名称、拼写入语句
+        outputs:
+          ability_ids:
+            children: null
+            type: string
+          ability_names:
+            children: null
+            type: string
+          count:
+            children: null
+            type: string
+          error:
+            children: null
+            type: string
+          insert_sql:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: string
+        selected: false
+        title: 校验去重 + 生成落库SQL
+        type: code
+        variables:
+        - value_selector:
+          - '9000000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '9000000006'
+          - text
+          variable: llm_output
+      height: 90
+      id: '9000000007'
+      position:
+        x: 1340
+        y: 300
+      positionAbsolute:
+        x: 1340
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 把简历里识别到的能力写进 user_ability
+        is_team_authorization: true
+        params:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: ''
+          query:
+            type: mixed
+            value: '{{#9000000007.insert_sql#}}'
+        plugin_id: hjlarry/database
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 写入能力
+        tool_configurations:
+          format:
+            type: constant
+            value: json
+        tool_description: 在已存在的数据库中执行 SQL
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: ''
+          query:
+            type: mixed
+            value: '{{#9000000007.insert_sql#}}'
+        type: tool
+      height: 90
+      id: '9000000008'
+      position:
+        x: 1660
+        y: 300
+      positionAbsolute:
+        x: 1660
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '9000000007'
+          - ok
+          variable: ok
+        - value_selector:
+          - '9000000007'
+          - error
+          variable: error
+        - value_selector:
+          - '9000000007'
+          - ability_ids
+          variable: ability_ids
+        - value_selector:
+          - '9000000007'
+          - ability_names
+          variable: ability_names
+        - value_selector:
+          - '9000000007'
+          - count
+          variable: count
+        - value_selector:
+          - '9000000002'
+          - text
+          variable: resume_text
+        selected: false
+        title: 结束
+        type: end
+      height: 90
+      id: '9000000009'
+      position:
+        x: 1980
+        y: 300
+      positionAbsolute:
+        x: 1980
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.6
+  rag_pipeline_variables: []

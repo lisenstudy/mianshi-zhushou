@@ -1,0 +1,883 @@
+app:
+  description: Dify 直连数据库完成岗位记录的增删改查
+  icon: 🗄️
+  icon_background: '#DBEAFE'
+  icon_type: emoji
+  mode: workflow
+  name: 岗位记录管理-Dify直连库
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 4
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: if-else
+      id: 1796400000001-source-1796400000002-target
+      source: '1796400000001'
+      sourceHandle: source
+      target: '1796400000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: llm
+      id: 1796400000002-true-1796400000003-target
+      source: '1796400000002'
+      sourceHandle: 'true'
+      target: '1796400000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: if-else
+      id: 1796400000002-false-1796400000007-target
+      source: '1796400000002'
+      sourceHandle: 'false'
+      target: '1796400000007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: llm
+        targetType: code
+      id: 1796400000003-source-1796400000004-target
+      source: '1796400000003'
+      sourceHandle: source
+      target: '1796400000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: tool
+      id: 1796400000004-source-1796400000005-target
+      source: '1796400000004'
+      sourceHandle: source
+      target: '1796400000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: tool
+        targetType: end
+      id: 1796400000005-source-1796400000006-target
+      source: '1796400000005'
+      sourceHandle: source
+      target: '1796400000006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 1796400000007-true-1796400000008-target
+      source: '1796400000007'
+      sourceHandle: 'true'
+      target: '1796400000008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: if-else
+      id: 1796400000007-false-1796500000001-target
+      source: '1796400000007'
+      sourceHandle: 'false'
+      target: '1796500000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: tool
+      id: 1796400000008-source-1796400000009-target
+      source: '1796400000008'
+      sourceHandle: source
+      target: '1796400000009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: tool
+        targetType: end
+      id: 1796400000009-source-1796400000010-target
+      source: '1796400000009'
+      sourceHandle: source
+      target: '1796400000010'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: tool
+      id: 1796400000011-source-1796400000012-target
+      source: '1796400000011'
+      sourceHandle: source
+      target: '1796400000012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: tool
+        targetType: end
+      id: 1796400000012-source-1796400000013-target
+      source: '1796400000012'
+      sourceHandle: source
+      target: '1796400000013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 1796500000001-true-1796500000002-target
+      source: '1796500000001'
+      sourceHandle: 'true'
+      target: '1796500000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 1796500000001-false-1796400000011-target
+      source: '1796500000001'
+      sourceHandle: 'false'
+      target: '1796400000011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: tool
+      id: 1796500000002-source-1796500000003-target
+      source: '1796500000002'
+      sourceHandle: source
+      target: '1796500000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: tool
+        targetType: end
+      id: 1796500000003-source-1796500000004-target
+      source: '1796500000003'
+      sourceHandle: source
+      target: '1796500000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: action=insert/select/delete；user_id 为当前登录用户ID
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 操作类型
+          options:
+          - insert
+          - select
+          - delete
+          - update
+          required: true
+          type: select
+          variable: action
+        - label: 用户ID
+          max_length: 32
+          required: true
+          type: text-input
+          variable: user_id
+        - label: 岗位链接
+          max_length: 500
+          options: []
+          required: false
+          type: text-input
+          variable: job_url
+        - allowed_file_extensions:
+          - .JPG
+          - .JPEG
+          - .PNG
+          - .GIF
+          - .WEBP
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 岗位截图
+          max_length: 4
+          required: false
+          type: file-list
+          variable: files
+        - label: 图片路径JSON
+          max_length: 2000
+          required: false
+          type: paragraph
+          variable: image_paths
+        - label: 记录ID
+          max_length: 32
+          required: false
+          type: text-input
+          variable: record_id
+        - label: 更新字段JSON
+          max_length: 20000
+          required: false
+          type: paragraph
+          variable: update_fields
+      height: 309
+      id: '1796400000001'
+      position:
+        x: 0
+        y: 155.33333333333331
+      positionAbsolute:
+        x: 0
+        y: 155.33333333333331
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cond-action-insert
+            value: insert
+            varType: string
+            variable_selector:
+            - '1796400000001'
+            - action
+          id: 'true'
+          logical_operator: and
+        desc: action 是否为 insert
+        selected: false
+        title: 是否新增
+        type: if-else
+      height: 152
+      id: '1796400000002'
+      position:
+        x: 319.1169566219304
+        y: 269.6601797213395
+      positionAbsolute:
+        x: 319.1169566219304
+        y: 269.6601797213395
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 从截图提取岗位结构化 JSON
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-vl-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: sys-extract-crud
+          role: system
+          text: '你是一个岗位信息提取专家。用户会上传一张或多张招聘岗位的截图。请仔细观察每张截图，提取结构化信息。
+
+
+            对每张截图，提取以下字段：
+
+            - job_title：岗位名称
+
+            - salary_range：薪资范围（保留原文，如“17-25K·13薪”）
+
+            - location：工作地点
+
+            - experience_requirement：工作年限要求
+
+            - education_requirement：学历要求
+
+            - skills：技能标签数组
+
+            - responsibilities：岗位职责数组
+
+            - requirements：任职要求数组
+
+            - company：公司名称（截图中出现的招聘公司/企业名称，如“深圳某某科技有限公司”；没有则填空字符串）
+
+
+            严格要求：只输出一个 JSON 数组，每张截图一个对象，不要输出其他文字，不要使用 markdown 代码块。字段缺失用空字符串或空数组，严禁编造。
+
+            '
+        - id: user-extract-crud
+          role: user
+          text: '请分析我上传的岗位截图，按系统要求输出 JSON 数组。
+
+            '
+        selected: false
+        title: 视觉提取
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1796400000001'
+            - files
+          enabled: true
+      height: 116
+      id: '1796400000003'
+      position:
+        x: 704
+        y: -3.4822022531844823
+      positionAbsolute:
+        x: 704
+        y: -3.4822022531844823
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\n\ndef esc(v):\n    return str(v if v is not None else \"\").replace(\"\\\\\", \"\\\\\\\\\").replace(\"'\", \"''\")\n\n\ndef main(raw_text: str, user_id: str, job_url: str, image_paths: str) -> dict:\n    text = (raw_text or \"\").strip()\n    text = re.sub(r\"^```json\\s*\", \"\", text, flags=re.IGNORECASE)\n    text = re.sub(r\"^```\\s*\", \"\", text)\n    text = re.sub(r\"\\s*```$\", \"\", text).strip()\n    s, e = text.find(\"[\"), text.rfind(\"]\")\n    if s >= 0 and e > s:\n        text = text[s:e + 1]\n    try:\n        records = json.loads(text)\n        if not isinstance(records, list):\n            records = [records]\n    except Exception:\n        records = []\n    try:\n        paths = json.loads(image_paths) if image_paths else []\n        if not isinstance(paths, list):\n            paths = []\n    except Exception:\n        paths = []\n    try:\n        uid = int(str(user_id).strip())\n    except Exception:\n        uid = 0\n    link\
+          \ = str(job_url or \"\").strip()\n\n    def arr(v):\n        if isinstance(v, list):\n            return json.dumps([str(x) for x in v if str(x).strip()], ensure_ascii=False)\n        return \"[]\"\n\n    rows = []\n    for i, r in enumerate(records):\n        if not isinstance(r, dict):\n            continue\n        img = str(paths[i]) if i < len(paths) else \"\"\n        rows.append(\"(%d, '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s')\" % (\n            uid,\n            esc(r.get(\"job_title\"))[:100],\n            esc(r.get(\"salary_range\"))[:100],\n            esc(r.get(\"location\"))[:100],\n            esc(r.get(\"experience_requirement\"))[:100],\n            esc(r.get(\"education_requirement\"))[:100],\n            esc(arr(r.get(\"skills\"))),\n            esc(arr(r.get(\"responsibilities\"))),\n            esc(arr(r.get(\"requirements\"))),\n            esc(img),\n            esc(link)[:500],\n            esc(r.get(\"company\"))[:100],\n        ))\n\
+          \n    if not rows:\n        sql = \"SELECT 0 AS inserted_count\"\n    else:\n        sql = (\"INSERT INTO job_records (user_id, job_title, salary_range, location, \"\n               \"experience_requirement, education_requirement, skills, responsibilities, \"\n               \"requirements, image_path, job_url, company) VALUES \" + \", \".join(rows))\n    return {\"sql_text\": sql, \"row_count\": len(rows)}\n"
+        code_language: python3
+        desc: 解析 LLM JSON，拼接带 user_id 与图片路径的批量 INSERT
+        outputs:
+          row_count:
+            children: null
+            type: number
+          sql_text:
+            children: null
+            type: string
+        selected: false
+        title: 生成INSERT语句
+        type: code
+        variables:
+        - value_selector:
+          - '1796400000003'
+          - text
+          variable: raw_text
+        - value_selector:
+          - '1796400000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '1796400000001'
+          - job_url
+          variable: job_url
+        - value_selector:
+          - '1796400000001'
+          - image_paths
+          variable: image_paths
+      height: 96
+      id: '1796400000004'
+      position:
+        x: 1046
+        y: 29.333333333333314
+      positionAbsolute:
+        x: 1046
+        y: 29.333333333333314
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        desc: hjlarry/database sql_execute
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 执行INSERT
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: null
+          format:
+            type: constant
+            value: json
+        tool_description: This tool is used to execute SQL in an existing database.
+        tool_label: SQL执行
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#1796400000004.sql_text#}}'
+        type: tool
+      height: 142
+      id: '1796400000005'
+      position:
+        x: 1384.2299773977918
+        y: 20
+      positionAbsolute:
+        x: 1384.2299773977918
+        y: 20
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        desc: 返回新增结果
+        outputs:
+        - value_selector:
+          - '1796400000005'
+          - text
+          variable: result_text
+        - value_selector:
+          - '1796400000005'
+          - json
+          variable: result_json
+        - value_selector:
+          - '1796400000004'
+          - row_count
+          variable: row_count
+        - value_selector:
+          - '1796400000001'
+          - action
+          variable: action
+        selected: false
+        title: 结束(新增)
+        type: end
+      height: 194
+      id: '1796400000006'
+      position:
+        x: 1730
+        y: 20
+      positionAbsolute:
+        x: 1730
+        y: 20
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cond-action-select
+            value: select
+            varType: string
+            variable_selector:
+            - '1796400000001'
+            - action
+          id: 'true'
+          logical_operator: and
+        desc: action 是否为 select
+        selected: false
+        title: 是否查询
+        type: if-else
+      height: 152
+      id: '1796400000007'
+      position:
+        x: 704
+        y: 449.6333333333333
+      positionAbsolute:
+        x: 704
+        y: 449.6333333333333
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        code: "def main(user_id: str, record_id: str) -> dict:\n    try:\n        uid = int(str(user_id).strip())\n    except Exception:\n        uid = 0\n    cols = (\"id, user_id, job_title, salary_range, location, \"\n            \"experience_requirement, education_requirement, skills, \"\n            \"responsibilities, requirements, image_path, job_url, company, interview_scheduled, first_round_passed, interview_passed, created_at\")\n    rid = str(record_id or \"\").strip()\n    if rid.isdigit():\n        sql = \"SELECT %s FROM job_records WHERE user_id = %d AND id = %d LIMIT 1\" % (cols, uid, int(rid))\n    else:\n        sql = \"SELECT %s FROM job_records WHERE user_id = %d ORDER BY id DESC LIMIT 200\" % (cols, uid)\n    return {\"sql_text\": sql}\n"
+        code_language: python3
+        desc: 按用户（可选记录ID）查询记录
+        outputs:
+          sql_text:
+            children: null
+            type: string
+        selected: false
+        title: 生成SELECT语句
+        type: code
+        variables:
+        - value_selector:
+          - '1796400000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '1796400000001'
+          - record_id
+          variable: record_id
+      height: 80
+      id: '1796400000008'
+      position:
+        x: 1066
+        y: 300.99999999999994
+      positionAbsolute:
+        x: 1066
+        y: 300.99999999999994
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        desc: hjlarry/database sql_execute
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 执行SELECT
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: null
+          format:
+            type: constant
+            value: json
+        tool_description: This tool is used to execute SQL in an existing database.
+        tool_label: SQL执行
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#1796400000008.sql_text#}}'
+        type: tool
+      height: 142
+      id: '1796400000009'
+      position:
+        x: 1408
+        y: 283.33333333333326
+      positionAbsolute:
+        x: 1408
+        y: 283.33333333333326
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        desc: 返回查询结果
+        outputs:
+        - value_selector:
+          - '1796400000009'
+          - text
+          variable: result_text
+        - value_selector:
+          - '1796400000009'
+          - json
+          variable: result_json
+        - value_selector:
+          - '1796400000001'
+          - action
+          variable: action
+        selected: false
+        title: 结束(查询)
+        type: end
+      height: 168
+      id: '1796400000010'
+      position:
+        x: 1750
+        y: 293.99999999999994
+      positionAbsolute:
+        x: 1750
+        y: 293.99999999999994
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        code: "def main(user_id: str, record_id: str) -> dict:\n    try:\n        uid = int(str(user_id).strip())\n        rid = int(str(record_id).strip())\n        sql = \"DELETE FROM job_records WHERE id = %d AND user_id = %d\" % (rid, uid)\n    except Exception:\n        sql = \"DELETE FROM job_records WHERE id = -1\"\n    return {\"sql_text\": sql}\n"
+        code_language: python3
+        desc: 按记录ID + 用户ID 删除（防越权）
+        outputs:
+          sql_text:
+            children: null
+            type: string
+        selected: false
+        title: 生成DELETE语句
+        type: code
+        variables:
+        - value_selector:
+          - '1796400000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '1796400000001'
+          - record_id
+          variable: record_id
+      height: 80
+      id: '1796400000011'
+      position:
+        x: 1428
+        y: 776.6666666666666
+      positionAbsolute:
+        x: 1428
+        y: 776.6666666666666
+      type: custom
+      width: 242
+    - data:
+        desc: hjlarry/database sql_execute
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 执行DELETE
+        tool_configurations: {}
+        tool_description: This tool is used to execute SQL in an existing database.
+        tool_label: SQL执行
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#1796400000011.sql_text#}}'
+        type: tool
+      height: 80
+      id: '1796400000012'
+      position:
+        x: 1770
+        y: 790
+      positionAbsolute:
+        x: 1770
+        y: 790
+      type: custom
+      width: 242
+    - data:
+        desc: 返回删除结果
+        outputs:
+        - value_selector:
+          - '1796400000012'
+          - text
+          variable: result_text
+        - value_selector:
+          - '1796400000012'
+          - json
+          variable: result_json
+        - value_selector:
+          - '1796400000001'
+          - action
+          variable: action
+        selected: false
+        title: 结束(删除)
+        type: end
+      height: 168
+      id: '1796400000013'
+      position:
+        x: 2112
+        y: 759.3333333333333
+      positionAbsolute:
+        x: 2112
+        y: 759.3333333333333
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cond-action-update
+            value: update
+            varType: string
+            variable_selector:
+            - '1796400000001'
+            - action
+          id: 'true'
+          logical_operator: and
+        desc: action 是否为 update
+        selected: true
+        title: 是否修改
+        type: if-else
+      height: 152
+      id: '1796500000001'
+      position:
+        x: 1066
+        y: 584.9333333333333
+      positionAbsolute:
+        x: 1066
+        y: 584.9333333333333
+      selected: true
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\n\ndef esc(v):\n    return str(v if v is not None else \"\").replace(\"\\\\\", \"\\\\\\\\\").replace(\"'\", \"''\")\n\n\ndef main(user_id: str, record_id: str, update_fields: str) -> dict:\n    try:\n        data = json.loads(update_fields) if update_fields else {}\n        if not isinstance(data, dict):\n            data = {}\n    except Exception:\n        data = {}\n    allowed = [\n        \"job_title\", \"salary_range\", \"location\", \"experience_requirement\",\n        \"education_requirement\", \"skills\", \"responsibilities\", \"requirements\",\n        \"job_url\", \"company\", \"interview_scheduled\", \"first_round_passed\",\n        \"interview_passed\",\n    ]\n    sets = []\n    for k, v in data.items():\n        if k not in allowed or v is None:\n            continue\n        if isinstance(v, list):\n            v = json.dumps([str(x) for x in v if str(x).strip()], ensure_ascii=False)\n        sets.append(\"`%s` = '%s'\" % (k, esc(v)))\n    try:\n\
+          \        uid = int(str(user_id).strip())\n        rid = int(str(record_id).strip())\n    except Exception:\n        uid, rid = 0, -1\n    if not sets:\n        sql = \"SELECT 0 AS updated_rows\"\n    else:\n        sql = \"UPDATE job_records SET \" + \", \".join(sets) + \" WHERE id = %d AND user_id = %d\" % (rid, uid)\n    return {\"sql_text\": sql}\n"
+        code_language: python3
+        desc: 按 update_fields JSON 白名单字段生成 UPDATE（限本人）
+        outputs:
+          sql_text:
+            children: null
+            type: string
+        selected: false
+        title: 生成UPDATE语句
+        type: code
+        variables:
+        - value_selector:
+          - '1796400000001'
+          - user_id
+          variable: user_id
+        - value_selector:
+          - '1796400000001'
+          - record_id
+          variable: record_id
+        - value_selector:
+          - '1796400000001'
+          - update_fields
+          variable: update_fields
+      height: 96
+      id: '1796500000002'
+      position:
+        x: 1428
+        y: 518
+      positionAbsolute:
+        x: 1428
+        y: 518
+      type: custom
+      width: 242
+    - data:
+        desc: hjlarry/database sql_execute
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_type: builtin
+        selected: false
+        title: 执行UPDATE
+        tool_configurations: {}
+        tool_description: This tool is used to execute SQL in an existing database.
+        tool_label: SQL执行
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#1796500000002.sql_text#}}'
+        type: tool
+      height: 80
+      id: '1796500000003'
+      position:
+        x: 1770
+        y: 542
+      positionAbsolute:
+        x: 1770
+        y: 542
+      type: custom
+      width: 242
+    - data:
+        desc: 返回修改结果
+        outputs:
+        - value_selector:
+          - '1796500000003'
+          - text
+          variable: result_text
+        - value_selector:
+          - '1796500000003'
+          - json
+          variable: result_json
+        - value_selector:
+          - '1796400000001'
+          - action
+          variable: action
+        selected: false
+        title: 结束(修改)
+        type: end
+      height: 168
+      id: '1796500000004'
+      position:
+        x: 2112
+        y: 511.33333333333326
+      positionAbsolute:
+        x: 2112
+        y: 511.33333333333326
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        author: itls
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"返回一个列表数据，输入动作是被判定为select的操作是有两种方式 一个是用户点进岗位为列表是是展示所有岗位数据 （）），另外一个是用户选择了一条岗位详情 根据岗位id查询到一条数据返回前端","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1796205799641'
+      position:
+        x: 2049.238119826544
+        y: 334.7790651016104
+      positionAbsolute:
+        x: 2049.238119826544
+        y: 334.7790651016104
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    viewport:
+      x: -882.4952587875086
+      y: -353.92461883420333
+      zoom: 0.8270628155978649
+  rag_pipeline_variables: []

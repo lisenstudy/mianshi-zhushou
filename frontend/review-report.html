@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>掌握程度报告</title>
+<link rel="stylesheet" href="review.css">
+<style>
+  .ab{display:flex;align-items:center;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .ab:last-child{border-bottom:none}
+  .ab .nm{flex:0 0 220px;font-weight:600}
+  .ab .nm small{display:block;color:var(--sub);font-weight:400;font-size:12px}
+  .bar{flex:1;height:10px;background:#eef1f7;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .bar i.g{background:linear-gradient(90deg,#34d399,#16a34a)}
+  .bar i.y{background:linear-gradient(90deg,#fbbf24,#d97706)}
+  .bar i.r{background:linear-gradient(90deg,#f87171,#dc2626)}
+  .pct{flex:0 0 86px;text-align:right;font-weight:700;font-size:18px}
+  .pct.g{color:var(--ok)} .pct.y{color:var(--warn)} .pct.r{color:var(--bad)}
+  .meta{flex:0 0 190px;font-size:12px;color:var(--sub);text-align:right}
+  .none{color:#9aa5b5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">掌握<span>程度报告</span></div>
+    <div>
+      <a class="btn ghost" id="back">返回岗位</a>
+      <a class="btn ghost" id="hist">历史做题</a>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2 id="title">—</h2>
+    <p class="hint" id="sub">掌握度 = 累计权重 ÷ 已答题数。绿色 ≥80%，黄色 60~80%，红色 &lt;60%。</p>
+    <div id="list"><div class="muted">加载中…</div></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const Q=new URLSearchParams(location.search);
+const jid=Q.get('job_record_id')||'';
+const job=Q.get('job')||'';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#back').href='index.html?module=jobs&v=20261202k';
+$('#hist').href=`review-history.html?job_record_id=${encodeURIComponent(jid)}&job=${encodeURIComponent(job)}&v=20261202k`;
+$('#title').textContent = job ? job+' · 掌握报告' : '掌握报告';
+if (!jid) {
+  $('#list').innerHTML = '<div class="muted">参数缺失，请从岗位列表点击「掌握报告」进入。</div>';
+  throw new Error('missing job_record_id');
+}
+
+fetch(`/api/review/report?job_record_id=${encodeURIComponent(jid)}`, {credentials:'same-origin'}).then(async r=>{
+  if (r.status === 401) { location.href='/login.html'; throw new Error('未登录'); }
+  const d = await r.json().catch(()=>({message:'返回不是 JSON'}));
+  if (!r.ok || d.code !== 200) throw new Error(d.message || ('HTTP '+r.status));
+  return d.data;
+}).then(d=>{
+  const rows=(d.items||[]);
+  if(!rows.length){ $('#list').innerHTML='<div class="muted">这个岗位还没有可统计的能力</div>'; return; }
+  $('#list').innerHTML = rows.map(a=>{
+    if(a.mastery_pct===null){
+      return `<div class="ab">
+        <div class="nm">${esc(a.ability_name)}<small>该岗位要求</small></div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <div class="pct none">—</div>
+        <div class="meta">还没练过</div></div>`;
+    }
+    const c = a.mastery_pct>=80 ? 'g' : a.mastery_pct>=60 ? 'y' : 'r';
+    return `<div class="ab">
+      <div class="nm">${esc(a.ability_name)}<small>${a.required?'该岗位要求':'练习涉及'}</small></div>
+      <div class="bar"><i class="${c}" style="width:${Math.min(a.mastery_pct,100)}%"></i></div>
+      <div class="pct ${c}">${a.mastery_pct}%</div>
+      <div class="meta">已答 ${a.done_cnt} 题 · 权重 ${a.w_sum.toFixed(1)}<br>优秀 ${a.good_cnt} 题</div>
+    </div>`;
+  }).join('');
+}).catch(e=>{ $('#list').innerHTML=`<div class="muted">读取失败：${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

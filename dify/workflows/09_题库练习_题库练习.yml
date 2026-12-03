@@ -1,0 +1,3678 @@
+app:
+  description: 开始节点无变量，全部输入从聊天框解析；按学习进度/错题本/目标岗位生成 10 天题库，输出三栏练习题与错题本表；支持文件形式与数据库形式两种题目来源：有上传文件走文档提取，无文件走 SQL查询工具直连已有数据库读写错题。
+  icon: 📚
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 题库练习
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .txt
+      - .md
+      - .pdf
+      - .docx
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: '欢迎使用面试题库练习 📚
+
+
+      不需要填表单，直接把信息发在聊天框即可，例如：
+
+
+      目标岗位：产品经理
+
+      学习进度：进阶阶段，做过两轮面试
+
+      错题本：讲一次数据推动决策的经历（错3次）
+
+      用户作答：我用STAR讲了改版，点击率涨10%
+
+      第3天
+
+
+      不填「用户作答」会生成自测卡；填了会走四维批改，判错自动写回错题本。
+
+
+      【两种输入方式】
+
+      1) 文件形式：上传题目/错题文件（txt/md/pdf/docx），系统自动提取并作为题目来源。
+
+      2) 数据库形式：不传文件，直接从已有数据库 SQL 查询错题本。
+
+      有文件时优先走文件形式，没有文件时走数据库形式。
+
+      '
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - '目标岗位：产品经理
+
+      学习进度：进阶阶段
+
+      错题本：讲一次数据推动决策的经历（错3次）
+
+      第3天'
+    - '目标岗位：Java后端
+
+      学习进度：冲刺阶段
+
+      用户作答：线程池参数我知道核心线程数和最大线程数
+
+      第1天'
+    - 查询错题本，把我最近答错的题目和错误答案列出来
+    - '（上传题目文件后）目标岗位：产品经理
+
+      学习进度：冲刺阶段
+
+      第5天'
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1796196476023-source-agg_source_9003h-target
+      source: '1796196476023'
+      sourceHandle: source
+      target: agg_source_9003h
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1796196652188-source-agg_db_9015-target
+      selected: false
+      source: '1796196652188'
+      sourceHandle: source
+      target: agg_db_9015
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: variable-aggregator
+      id: 1796196652188-source-agg_report_9014-target
+      selected: false
+      source: '1796196652188'
+      sourceHandle: source
+      target: agg_report_9014
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: document-extractor
+      id: branch_input_9002b-case_file-doc_extract_9003f-target
+      selected: false
+      source: branch_input_9002b
+      sourceHandle: case_file
+      target: doc_extract_9003f
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: tool
+      id: branch_input_9002b-false-1796196476023-target
+      source: branch_input_9002b
+      sourceHandle: 'false'
+      target: '1796196476023'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: variable-aggregator
+        targetType: code
+      id: e-agg-plan
+      selected: false
+      source: agg_source_9003h
+      sourceHandle: source
+      target: plan_9004
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: variable-aggregator
+        targetType: code
+      id: e-aggdb-final
+      selected: false
+      source: agg_db_9015
+      sourceHandle: source
+      target: render_final_9016
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: variable-aggregator
+        targetType: code
+      id: e-aggrep-final
+      selected: false
+      source: agg_report_9014
+      sourceHandle: source
+      target: render_final_9016
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: document-extractor
+        targetType: code
+      id: e-doc-fileparse
+      selected: false
+      source: doc_extract_9003f
+      sourceHandle: source
+      target: file_parse_9003g
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: variable-aggregator
+      id: e-fileparse-agg
+      selected: false
+      source: file_parse_9003g
+      sourceHandle: source
+      target: agg_source_9003h
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: answer
+      id: e-final-answer
+      selected: false
+      source: render_final_9016
+      sourceHandle: source
+      target: answer_9017
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: code
+      id: e-grade-judge
+      selected: false
+      source: grade_9008
+      sourceHandle: source
+      target: judge_9010
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: code
+      id: e-if-self
+      selected: false
+      source: if_answered_9007
+      sourceHandle: 'false'
+      target: selfcard_9009
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: code
+      id: e-ifw-skip
+      selected: false
+      source: if_wrong_9011
+      sourceHandle: 'false'
+      target: skip_9013
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: if-else
+      id: e-judge-ifw
+      selected: false
+      source: judge_9010
+      sourceHandle: source
+      target: if_wrong_9011
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: if-else
+      id: e-parse-branch
+      selected: false
+      source: parse_9002
+      sourceHandle: source
+      target: branch_input_9002b
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: if-else
+      id: e-render-if
+      selected: false
+      source: render_9006
+      sourceHandle: source
+      target: if_answered_9007
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: variable-aggregator
+      id: e-self-aggdb
+      selected: false
+      source: selfcard_9009
+      sourceHandle: source
+      target: agg_db_9015
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: variable-aggregator
+      id: e-self-aggrep
+      selected: false
+      source: selfcard_9009
+      sourceHandle: source
+      target: agg_report_9014
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: variable-aggregator
+      id: e-skip-aggdb
+      selected: false
+      source: skip_9013
+      sourceHandle: source
+      target: agg_db_9015
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: variable-aggregator
+      id: e-skip-aggrep
+      selected: false
+      source: skip_9013
+      sourceHandle: source
+      target: agg_report_9014
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: start
+        targetType: code
+      id: e-start-parse
+      selected: false
+      source: start_9001
+      sourceHandle: source
+      target: parse_9002
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: llm
+      id: if_answered_9007-case_answered-grade_9008-target
+      selected: false
+      source: if_answered_9007
+      sourceHandle: case_answered
+      target: grade_9008
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: tool
+      id: if_wrong_9011-case_wrong-1796196652188-target
+      selected: false
+      source: if_wrong_9011
+      sourceHandle: case_wrong
+      target: '1796196652188'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: code
+      id: plan_9004-plan_sql_9020
+      source: plan_9004
+      sourceHandle: source
+      target: plan_sql_9020
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: code
+        targetType: tool
+      id: plan_sql_9020-tool_del
+      source: plan_sql_9020
+      sourceHandle: source
+      target: '1796202000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: tool
+        targetType: tool
+      id: tool_del-tool_ins
+      source: '1796202000001'
+      sourceHandle: source
+      target: '1796202000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: code
+      id: 1796203000001-source-qbank_9021-target
+      source: '1796203000001'
+      sourceHandle: source
+      target: qbank_9021
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: code
+      id: qbank_9021-source-state_sql_9022-target
+      source: qbank_9021
+      sourceHandle: source
+      target: state_sql_9022
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: tool
+      id: state_sql_9022-source-1796203000002-target
+      source: state_sql_9022
+      sourceHandle: source
+      target: '1796203000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: tool
+      id: 1796202000002-source-1796203000001-target
+      source: '1796202000002'
+      sourceHandle: source
+      target: '1796203000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: if-else
+      id: 1796203000002-source-branch_plan_9029-target
+      source: '1796203000002'
+      sourceHandle: source
+      target: branch_plan_9029
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: tool
+      id: branch_plan_9029-case_plan_answer-plan_read_9030-target
+      source: branch_plan_9029
+      sourceHandle: case_plan_answer
+      target: plan_read_9030
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: llm
+      id: branch_plan_9029-false-gen_9005-target
+      source: branch_plan_9029
+      sourceHandle: 'false'
+      target: gen_9005
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: code
+      id: plan_read_9030-source-plan_pack_9031-target
+      source: plan_read_9030
+      sourceHandle: source
+      target: plan_pack_9031
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: variable-aggregator
+      id: plan_pack_9031-source-agg_plan_9034-target
+      source: plan_pack_9031
+      sourceHandle: source
+      target: agg_plan_9034
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: code
+      id: gen_9005-source-plan_save_9032-target
+      source: gen_9005
+      sourceHandle: source
+      target: plan_save_9032
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: tool
+      id: plan_save_9032-source-plan_save_tool_9033-target
+      source: plan_save_9032
+      sourceHandle: source
+      target: plan_save_tool_9033
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: variable-aggregator
+      id: plan_save_tool_9033-source-agg_plan_9034-target
+      source: plan_save_tool_9033
+      sourceHandle: source
+      target: agg_plan_9034
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: variable-aggregator
+        targetType: code
+      id: agg_plan_9034-source-render_9006-target
+      source: agg_plan_9034
+      sourceHandle: source
+      target: render_9006
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 合并 user_exam_error 与 user_interview_error
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: SQL · 读取错题本
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          db_uri:
+            type: mixed
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          query:
+            type: mixed
+            value: "SELECT question_title, user_answer, reference_answer FROM (\n  SELECT question_title, user_answer, reference_answer, answer_time\n  FROM user_exam_error\n  WHERE user_id = {{#start_9001.user_id#}}\n  UNION ALL\n  SELECT q.question_title, e.answer_text, q.standard_answer, e.answer_time\n  FROM user_interview_error e\n  JOIN interview_question q ON q.interview_qid = e.interview_qid\n  WHERE e.user_id = {{#start_9001.user_id#}}\n) t\nORDER BY answer_time DESC\nLIMIT 20;"
+        type: tool
+      height: 158
+      id: '1796196476023'
+      position:
+        x: 1388
+        y: 256.43333333333334
+      positionAbsolute:
+        x: 1388
+        y: 256.43333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 按题目来源写入 user_exam_error 或 user_interview_error
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: 执行 · 错题精确入库
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: null
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          db_uri:
+            type: mixed
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          query:
+            type: mixed
+            value: '{{#judge_9010.insert_sql#}}'
+        type: tool
+      height: 158
+      id: '1796196652188'
+      position:
+        x: 8348
+        y: 998.2583333333333
+      positionAbsolute:
+        x: 8348
+        y: 998.2583333333333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings: null
+        desc: 写库/跳过/未作答三路取一
+        output_type: string
+        selected: false
+        title: 变量聚合器 · 写库状态
+        type: variable-aggregator
+        variables:
+        - - skip_9013
+          - text
+        - - selfcard_9009
+          - db_state
+        - - '1796196652188'
+          - text
+      height: 189
+      id: agg_db_9015
+      position:
+        x: 8710
+        y: 666.1583333333332
+      positionAbsolute:
+        x: 8710
+        y: 666.1583333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings: null
+        desc: 两条互斥路径取一
+        output_type: string
+        selected: false
+        title: 变量聚合器 · 批改/自测卡
+        type: variable-aggregator
+        variables:
+        - - judge_9010
+          - report
+        - - selfcard_9009
+          - text
+      height: 163
+      id: agg_report_9014
+      position:
+        x: 8710
+        y: 935.1583333333332
+      positionAbsolute:
+        x: 8710
+        y: 935.1583333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings: null
+        desc: 文件解析结果与数据库查询结果二选一
+        output_type: string
+        selected: false
+        title: 变量聚合器 · 题目来源
+        type: variable-aggregator
+        variables:
+        - - file_parse_9003g
+          - file_mistakes_json
+        - - '1796196476023'
+          - text
+      height: 163
+      id: agg_source_9003h
+      position:
+        x: 1750
+        y: 146.5166666666665
+      positionAbsolute:
+        x: 1750
+        y: 146.5166666666665
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#render_final_9016.final#}}'
+        desc: 输出两张表 + 批改报告
+        selected: false
+        title: 直接回复 · 题库练习交付
+        type: answer
+        variables: []
+      height: 131
+      id: answer_9017
+      position:
+        x: 9414
+        y: 866.4999999999999
+      positionAbsolute:
+        x: 9414
+        y: 866.4999999999999
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case_file
+          conditions:
+          - comparison_operator: not empty
+            id: cond_has_file
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          logical_operator: and
+        desc: 有上传文件走文件形式，无文件走数据库形式
+        logical_operator: and
+        selected: false
+        title: 判断输入方式 · 文件 / 数据库
+        type: if-else
+      height: 168
+      id: branch_input_9002b
+      position:
+        x: 684
+        y: 103.33333333333334
+      positionAbsolute:
+        x: 684
+        y: 103.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 提取上传文件文本，供文件形式解析
+        is_array_file: true
+        selected: false
+        title: 文档提取 · 读取题目文件
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 132
+      id: doc_extract_9003f
+      position:
+        x: 1046
+        y: 40.43333333333334
+      positionAbsolute:
+        x: 1046
+        y: 40.43333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\ndef main(extracted_text) -> dict:\n    if isinstance(extracted_text, list):\n        t = \"\\n\".join(str(x or \"\") for x in extracted_text).strip()\n    else:\n        t = str(extracted_text or \"\").strip()\n    items = []\n    if not t:\n        return {\"file_mistakes_json\": \"[]\", \"file_count\": \"0\", \"source_mode\": \"文件形式（未提取到内容）\"}\n    try:\n        d = json.loads(t)\n        if isinstance(d, list):\n            items = d\n        elif isinstance(d, dict):\n            items = d.get(\"result\") or d.get(\"items\") or d.get(\"mistakes\") or []\n    except Exception:\n        pass\n    if not items:\n        lines = [ln.strip() for ln in t.splitlines() if ln.strip()]\n        tbl = [ln for ln in lines if ln.startswith(\"|\")]\n        if len(tbl) >= 2:\n            def cells(ln):\n                return [c.strip().replace(\"\\\\|\", \"|\") for c in ln.strip(\"|\").split(\"|\")]\n            head = cells(tbl[0])\n            for ln in\
+          \ tbl[2:]:\n                cs = cells(ln)\n                row = {}\n                for i, h in enumerate(head):\n                    row[h] = cs[i] if i < len(cs) else \"\"\n                items.append(row)\n        else:\n            for ln in lines:\n                ln = ln.strip().strip(\"-*· \")\n                if not ln:\n                    continue\n                m = re.search(r\"错\\s*(\\d+)\\s*次\", ln)\n                items.append({\"question_title\": ln, \"mistake_times\": int(m.group(1)) if m else 1})\n    out = []\n    seen = set()\n    for it in items:\n        if not isinstance(it, dict):\n            continue\n        q = str(it.get(\"question_title\") or it.get(\"题目\") or it.get(\"stem\") or \"\").strip()\n        if not q or q in seen:\n            continue\n        seen.add(q)\n        try:\n            times = int(it.get(\"mistake_times\") or 1)\n        except Exception:\n            times = 1\n        out.append({\n            \"question_title\": q,\n\
+          \            \"mistake_times\": times,\n            \"user_answer\": str(it.get(\"user_answer\") or \"\"),\n        })\n    return {\n        \"file_mistakes_json\": json.dumps(out[:50], ensure_ascii=False),\n        \"file_count\": str(len(out)),\n        \"source_mode\": \"文件形式\",\n    }\n"
+        code_language: python3
+        desc: 把提取文本解析成错题/题目 JSON（支持逐行、Markdown 表格、JSON）
+        outputs:
+          file_count:
+            children: null
+            type: string
+          file_mistakes_json:
+            children: null
+            type: string
+          source_mode:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 文件题目解析
+        type: code
+        variables:
+        - value_selector:
+          - doc_extract_9003f
+          - text
+          variable: extracted_text
+      height: 96
+      id: file_parse_9003g
+      position:
+        x: 1388
+        y: 80.43333333333334
+      positionAbsolute:
+        x: 1388
+        y: 80.43333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 严格输出 10 条 plan，每条含笔记与题目
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.55
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        model_selector: null
+        prompt_template:
+        - id: sys_gen_9005
+          role: system
+          text: "你是面试备考教练。请按 10 天排期生成每日学习笔记和练习题。\n严格只输出一个 JSON 对象，不要 Markdown 代码块，不要额外说明，结构为：\n{\"plan\":[\n  {\"day\":1,\"theme\":\"考点名\",\"study_note\":\"含知识点/岗位举例/错题复盘/可复用话术四小节\",\n   \"question\":\"一道练习题\",\"reference_answer\":\"参考答案与采分点\",\"favorite_content\":\"一句可直接使用的话术\"}\n]}\n必须正好 10 条，day 从 1 到 10。错题复习日的题目要针对该错题的错因。收藏话术必须现场能说出口。\n每个 study_note 控制在 120 字以内（四小节各一句话）。\n不要输出思考过程，不要使用 <think> 标签，直接输出完整合法的 JSON，必须以 ]} 结尾。"
+        - id: usr_gen_9005
+          role: user
+          text: '目标岗位：{{#parse_9002.target_role#}}
+
+            学习进度：{{#parse_9002.study_progress#}}
+
+            10天排期：
+
+            {{#plan_9004.schedule_json#}}
+
+            错题清单（含数据库记录）：
+
+            {{#plan_9004.merged_mistakes_json#}}
+
+            今天是第 {{#plan_9004.today_index#}} 天，重点：{{#plan_9004.today_focus#}}
+
+            用户已有收藏：{{#parse_9002.collect_content#}}
+
+            今日题库练习题：{{#qbank_9021.question#}}
+
+            采分点：{{#qbank_9021.reference#}}
+
+            第 {{#plan_9004.today_index#}} 天的学习笔记与练习题必须围绕今日题库练习题展开。
+
+            '
+        selected: false
+        title: LLM · 10天笔记与练习题
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 132
+      id: gen_9005
+      position:
+        x: 5190
+        y: 564.8333333333333
+      positionAbsolute:
+        x: 5190
+        y: 564.8333333333333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 准确性/完整性/表达力/岗位匹配各25分，首行写判定
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.4
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        model_selector: null
+        prompt_template:
+        - id: sys_grade_9008
+          role: system
+          text: '你是面试作答批改官。严格按以下格式输出：
+
+            判定：正确 / 判定：错误
+
+            总分：XX / 100
+
+            四维评分：准确性XX 完整性XX 表达力XX 岗位匹配XX（各25分）
+
+            错因分析：一句话，引用用户原话；答对写「无」
+
+            亮点：一句话
+
+            不足：引用原话 → 问题 → 建议
+
+            优化答案：用用户原话重组，不编造经历或数字
+
+            收藏建议：一句可直接使用的话术
+
+            核心采分点命中且无事实错误判正确，否则判错误。
+
+            不要输出思考过程，不要使用 <think> 标签，直接输出批改结果。'
+        - id: usr_grade_9008
+          role: user
+          text: '目标岗位：{{#parse_9002.target_role#}}
+
+            题目：{{#render_9006.today_question#}}
+
+            参考答案与采分点：{{#render_9006.today_reference#}}
+
+            用户作答：{{#parse_9002.user_answer#}}
+
+            '
+        selected: false
+        title: LLM · 四维批改
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 132
+      id: grade_9008
+      position:
+        x: 7282
+        y: 478.31666666666644
+      positionAbsolute:
+        x: 7282
+        y: 478.31666666666644
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case_answered
+          conditions:
+          - comparison_operator: is
+            id: cond_has_answer
+            value: 'yes'
+            varType: string
+            variable_selector:
+            - parse_9002
+            - has_answer
+          logical_operator: and
+        desc: 有作答走批判定错，无作答走自测卡
+        logical_operator: and
+        selected: false
+        title: 条件分支 · 是否已作答
+        type: if-else
+      height: 176
+      id: if_answered_9007
+      position:
+        x: 6920
+        y: 465.8333333333332
+      positionAbsolute:
+        x: 6920
+        y: 465.8333333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case_wrong
+          conditions:
+          - comparison_operator: is
+            id: cond_is_wrong
+            value: 'yes'
+            varType: string
+            variable_selector:
+            - judge_9010
+            - is_wrong
+          logical_operator: and
+        desc: 答错才写库，答对跳过
+        logical_operator: and
+        selected: false
+        title: 条件分支 · 是否答错
+        type: if-else
+      height: 152
+      id: if_wrong_9011
+      position:
+        x: 7986
+        y: 894.9333333333332
+      positionAbsolute:
+        x: 7986
+        y: 894.9333333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\ndef _strip_think(t):\n    s = str(t or \"\")\n    s = re.sub(r\"<think[\\s\\S]*?</think\\s*>\", \"\", s, flags=re.I)\n    if \"<think\" in s.lower():\n        s = re.sub(r\"<think[\\s\\S]*$\", \"\", s, flags=re.I)\n    return s.strip()\n\ndef _j(s):\n    return json.dumps(str(s or \"\"), ensure_ascii=False)\n\ndef _sql(s):\n    return str(s or \"\").replace(\"\\\\\", \"\\\\\\\\\").replace(\"'\", \"''\").replace(\":\", \"\\\\:\")\n\ndef main(grade_text, question, user_answer, reference, target_role,\n         today_index, qid, qsource, user_id):\n    g = _strip_think(grade_text)\n    compact = g.replace(\" \", \"\").replace(\"：\", \":\")\n    wrong = \"yes\" if \"判定:错误\" in compact else \"no\"\n    reason = \"\"\n    for line in g.split(\"\\n\"):\n        if \"错因分析\" in line or \"不足\" in line:\n            reason = line.strip()[:180]\n            break\n    if not reason:\n        reason = \"批改判定为答错，详见批改报告\"\n\n    source = str(qsource or \"iq\").strip()\
+          \ or \"iq\"\n    qid_s = str(int(qid)) if str(qid or \"\").strip().isdigit() else \"0\"\n    uid_s = str(int(user_id)) if str(user_id or \"\").strip().isdigit() else \"0\"\n\n    insert_sql = \"SELECT 1;\"\n    if wrong == \"yes\" and uid_s != \"0\" and (qid_s != \"0\" or source in (\"plan\", \"qb\")):\n        if source in (\"ia\", \"qb\", \"plan\"):\n            insert_sql = (\n                \"INSERT INTO user_exam_error(user_id, source, qid, question_title, reference_answer, user_answer, error_note) \"\n                \"VALUES (%s, '%s', %s, '%s', '%s', '%s', '%s');\"\n                % (uid_s, _sql(source), qid_s, _sql(question), _sql(reference), _sql(user_answer), _sql(reason))\n            )\n        else:\n            insert_sql = (\n                \"INSERT INTO user_interview_error(user_id, interview_qid, answer_time, error_note, is_correct, answer_text) \"\n                \"SELECT %s, %s, NOW(), '%s', 0, '%s' FROM DUAL \"\n                \"WHERE EXISTS (SELECT 1\
+          \ FROM interview_question WHERE interview_qid = %s) LIMIT 1;\"\n                % (uid_s, qid_s, _sql(reason), _sql(user_answer), qid_s)\n            )\n\n    return {\n        \"is_wrong\": wrong,\n        \"wrong_answer\": user_answer,\n        \"question_title\": question,\n        \"reference_answer\": reference,\n        \"report\": g,\n        \"insert_sql\": insert_sql,\n        \"qid_sql\": qid_s,\n        \"qsource\": source,\n        \"reason_sql\": _sql(reason),\n        \"user_answer_sql\": _sql(user_answer),\n        \"question_title_json\": _j(question),\n        \"user_answer_json\": _j(user_answer),\n        \"wrong_answer_json\": _j(user_answer),\n        \"reference_answer_json\": _j(reference),\n        \"target_role_json\": _j(target_role),\n        \"reason_json\": _j(reason),\n        \"day_index_json\": _j(today_index),\n        \"question_title_sql\": _sql(question),\n        \"wrong_answer_sql\": _sql(user_answer),\n        \"reference_answer_sql\": _sql(reference),\n\
+          \        \"target_role_sql\": _sql(target_role),\n        \"day_index_sql\": _sql(today_index),\n        \"summary\": \"判定：%s；错因：%s\" % (\"错误\" if wrong == \"yes\" else \"正确\", reason[:60]),\n    }\n"
+        code_language: python3
+        desc: 剥离思考块、判错并按题目来源生成精确写库 SQL
+        outputs:
+          day_index_json:
+            children: null
+            type: string
+          day_index_sql:
+            children: null
+            type: string
+          insert_sql:
+            children: null
+            type: string
+          is_wrong:
+            children: null
+            type: string
+          qid_sql:
+            children: null
+            type: string
+          qsource:
+            children: null
+            type: string
+          question_title:
+            children: null
+            type: string
+          question_title_json:
+            children: null
+            type: string
+          question_title_sql:
+            children: null
+            type: string
+          reason_json:
+            children: null
+            type: string
+          reason_sql:
+            children: null
+            type: string
+          reference_answer:
+            children: null
+            type: string
+          reference_answer_json:
+            children: null
+            type: string
+          reference_answer_sql:
+            children: null
+            type: string
+          report:
+            children: null
+            type: string
+          summary:
+            children: null
+            type: string
+          target_role_json:
+            children: null
+            type: string
+          target_role_sql:
+            children: null
+            type: string
+          user_answer_json:
+            children: null
+            type: string
+          user_answer_sql:
+            children: null
+            type: string
+          wrong_answer:
+            children: null
+            type: string
+          wrong_answer_json:
+            children: null
+            type: string
+          wrong_answer_sql:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 判错与入库载荷
+        type: code
+        variables:
+        - value_selector:
+          - grade_9008
+          - text
+          variable: grade_text
+        - value_selector:
+          - render_9006
+          - today_question
+          variable: question
+        - value_selector:
+          - parse_9002
+          - user_answer
+          variable: user_answer
+        - value_selector:
+          - render_9006
+          - today_reference
+          variable: reference
+        - value_selector:
+          - parse_9002
+          - target_role
+          variable: target_role
+        - value_selector:
+          - plan_9004
+          - today_index
+          variable: today_index
+        - value_selector:
+          - qbank_9021
+          - qid
+          variable: qid
+        - value_selector:
+          - qbank_9021
+          - source
+          variable: qsource
+        - value_selector:
+          - start_9001
+          - user_id
+          variable: user_id
+      height: 96
+      id: judge_9010
+      position:
+        x: 7624
+        y: 518.3166666666664
+      positionAbsolute:
+        x: 7624
+        y: 518.3166666666664
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\ndef main(query: str) -> dict:\n    q = str(query or \"\").strip()\n\n    def grab(label):\n        m = re.search(r\"(?:^|\\n)\\s*%s\\s*[:：]\\s*(.*?)(?=\\n|$)\" % label, q)\n        return m.group(1).strip() if m else \"\"\n\n    def grab_tail(label):\n        m = re.search(r\"(?:^|\\n)\\s*%s\\s*[:：]\\s*([\\s\\S]*)$\" % label, q)\n        if not m:\n            return \"\"\n        t = m.group(1).strip()\n        t = re.split(r\"\\n\\s*(?:收藏内容|收藏|错题本|错题|目标岗位|岗位|学习进度|进度)\\s*[:：]\", t)[0].strip()\n        return t\n\n    role = grab(\"目标岗位\") or grab(\"岗位\") or \"通用岗位\"\n    progress = grab(\"学习进度\") or grab(\"进度\") or \"未提供，按入门到进阶递进\"\n    err = grab(\"错题本\") or grab(\"错题\") or \"\"\n    ans = grab_tail(\"用户作答\") or grab_tail(\"作答\") or \"\"\n    fav = grab(\"收藏内容\") or grab(\"收藏\") or \"\"\n    m = re.search(r\"第\\s*(\\d+)\\s*天\", q)\n    idx = int(m.group(1)) if m else 1\n\n    labeled = any([grab(\"目标岗位\"), grab(\"岗位\"), grab(\"学习进度\"),\n       \
+          \            grab(\"进度\"), grab(\"错题本\"), grab(\"错题\"),\n                   grab(\"用户作答\"), grab(\"作答\"), grab(\"收藏内容\"), grab(\"收藏\")])\n    if not labeled:\n        ans = q\n\n    items = []\n    for line in err.split(\"\\n\"):\n        line = line.strip().strip(\"-*· \")\n        if not line:\n            continue\n        tm = re.search(r\"错\\s*(\\d+)\\s*次\", line)\n        items.append({\n            \"question_title\": line,\n            \"mistake_times\": int(tm.group(1)) if tm else 1,\n        })\n\n    return {\n        \"target_role\": role[:60],\n        \"target_role_sql\": role.replace(\"'\", \"''\")[:60],\n        \"study_progress\": progress[:400],\n        \"error_book_json\": json.dumps(items, ensure_ascii=False),\n        \"user_answer\": ans[:1500],\n        \"has_answer\": \"yes\" if ans.strip() else \"no\",\n        \"collect_content\": fav[:500],\n        \"today_index\": str(max(1, min(30, idx))),\n        \"plan_days\": \"10\",\n    }\n"
+        code_language: python3
+        desc: 按标签拆出岗位/进度/错题本/作答/收藏/天数；无标签时整段当作作答
+        outputs:
+          collect_content:
+            children: null
+            type: string
+          error_book_json:
+            children: null
+            type: string
+          has_answer:
+            children: null
+            type: string
+          plan_days:
+            children: null
+            type: string
+          study_progress:
+            children: null
+            type: string
+          target_role:
+            children: null
+            type: string
+          target_role_sql:
+            children: null
+            type: string
+          today_index:
+            children: null
+            type: string
+          user_answer:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 聊天输入解析
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: query
+      height: 96
+      id: parse_9002
+      position:
+        x: 342
+        y: 123.33333333333334
+      positionAbsolute:
+        x: 342
+        y: 123.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(study_progress: str, error_book_json: str, db_body: str,\n         today_index: str, plan_days: str) -> dict:\n    try:\n        local = json.loads(error_book_json or \"[]\")\n    except Exception:\n        local = []\n\n    def _parse_db(s):\n        if isinstance(s, (list, dict)):\n            return s\n        t = str(s or \"\").strip()\n        if not t:\n            return []\n        try:\n            d = json.loads(t)\n            if isinstance(d, list):\n                return d\n            if isinstance(d, dict):\n                return d.get(\"result\") or d.get(\"items\") or []\n        except Exception:\n            pass\n        lines = [ln.strip() for ln in t.splitlines() if ln.strip().startswith(\"|\")]\n        if len(lines) >= 2:\n            def cells(ln):\n                return [c.strip().replace(\"\\\\|\", \"|\") for c in ln.strip(\"|\").split(\"|\")]\n            head = cells(lines[0])\n            out = []\n            for ln\
+          \ in lines[2:]:\n                cs = cells(ln)\n                if len(cs) < len(head):\n                    cs += [\"\"] * (len(head) - len(cs))\n                out.append(dict(zip(head, cs[:len(head)])))\n            return out\n        return []\n\n    db_items = _parse_db(db_body)\n\n    merged = []\n    seen = set()\n    for it in list(local) + list(db_items):\n        if not isinstance(it, dict):\n            continue\n        title = str(it.get(\"question_title\") or it.get(\"question\") or it.get(\"stem\") or it.get(\"title\") or it.get(\"题目\") or \"\").strip()\n        if not title or title in seen:\n            continue\n        seen.add(title)\n        try:\n            times = int(it.get(\"mistake_times\") or it.get(\"error_count\") or it.get(\"wrong_times\") or it.get(\"错次\") or 1)\n        except Exception:\n            times = 1\n        merged.append({\n            \"question_title\": title,\n            \"mistake_times\": times,\n            \"user_answer\":\
+          \ str(it.get(\"user_answer\") or it.get(\"answer\") or it.get(\"作答\") or \"\"),\n        })\n    merged.sort(key=lambda x: -x[\"mistake_times\"])\n\n    try:\n        days = max(3, min(30, int(plan_days or 10)))\n    except Exception:\n        days = 10\n    try:\n        idx = max(1, min(days, int(today_index or 1)))\n    except Exception:\n        idx = 1\n\n    schedule = []\n    for i in range(1, days + 1):\n        if i <= len(merged):\n            m = merged[i - 1]\n            schedule.append({\n                \"day\": i, \"type\": \"错题复习\",\n                \"focus\": m[\"question_title\"],\n                \"rule\": \"错%d次优先复习\" % m[\"mistake_times\"],\n            })\n        elif i == idx:\n            schedule.append({\n                \"day\": i, \"type\": \"今日重点\",\n                \"focus\": study_progress[:80],\n                \"rule\": \"按学习进度出题\",\n            })\n        else:\n            schedule.append({\n                \"day\": i, \"type\": \"顺序加练\",\n\
+          \                \"focus\": \"第%d天综合练习\" % i,\n                \"rule\": \"难度递进\",\n            })\n\n    return {\n        \"schedule_json\": json.dumps(schedule, ensure_ascii=False),\n        \"today_focus\": schedule[idx - 1][\"focus\"],\n        \"merged_mistakes_json\": json.dumps(merged[:20], ensure_ascii=False),\n        \"today_index\": str(idx),\n        \"plan_days\": str(days),\n        \"mistake_count\": str(len(merged)),\n    }\n"
+        code_language: python3
+        desc: 合并聊天错题本与数据库错题，按错次排优先级
+        outputs:
+          merged_mistakes_json:
+            children: null
+            type: string
+          mistake_count:
+            children: null
+            type: string
+          plan_days:
+            children: null
+            type: string
+          schedule_json:
+            children: null
+            type: string
+          today_focus:
+            children: null
+            type: string
+          today_index:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 10天排期
+        type: code
+        variables:
+        - value_selector:
+          - parse_9002
+          - study_progress
+          variable: study_progress
+        - value_selector:
+          - parse_9002
+          - error_book_json
+          variable: error_book_json
+        - value_selector:
+          - agg_source_9003h
+          - output
+          variable: db_body
+        - value_selector:
+          - parse_9002
+          - today_index
+          variable: today_index
+        - value_selector:
+          - parse_9002
+          - plan_days
+          variable: plan_days
+      height: 96
+      id: plan_9004
+      position:
+        x: 2092
+        y: 207.1833333333332
+      positionAbsolute:
+        x: 2092
+        y: 207.1833333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\ndef _strip_think(t):\n    s = str(t or \"\")\n    s = re.sub(r\"<think[\\s\\S]*?</think\\s*>\", \"\", s, flags=re.I)\n    if \"<think\" in s.lower():\n        s = re.sub(r\"<think[\\s\\S]*$\", \"\", s, flags=re.I)\n    return s.strip()\n\ndef _salvage_plan(s):\n    i = s.find('\"plan\"')\n    if i < 0:\n        return []\n    j = s.find(\"[\", i)\n    if j < 0:\n        return []\n    objs = []\n    depth = 0\n    start = None\n    in_str = False\n    esc = False\n    for k in range(j + 1, len(s)):\n        ch = s[k]\n        if in_str:\n            if esc:\n                esc = False\n            elif ch == \"\\\\\":\n                esc = True\n            elif ch == '\"':\n                in_str = False\n            continue\n        if ch == '\"':\n            in_str = True\n        elif ch == \"{\":\n            if depth == 0:\n                start = k\n            depth += 1\n        elif ch == \"}\":\n            if depth > 0:\n         \
+          \       depth -= 1\n                if depth == 0 and start is not None:\n                    try:\n                        objs.append(json.loads(s[start:k + 1]))\n                    except Exception:\n                        pass\n                    start = None\n    return objs\n\ndef _parse(t):\n    s = _strip_think(t)\n    if s.startswith(\"```\"):\n        s = s[s.find(\"\\n\") + 1:]\n        s = s.rsplit(\"```\", 1)[0]\n    a, b = s.find(\"{\"), s.rfind(\"}\")\n    cand = s[a:b + 1] if (a >= 0 and b > a) else s\n    for attempt in (cand, cand[:-1] + \"]}\" if cand.endswith(\"}\") else \"\", cand + \"]}\"):\n        if not attempt:\n            continue\n        try:\n            d = json.loads(attempt)\n            if isinstance(d, dict) and isinstance(d.get(\"plan\"), list):\n                return d\n        except Exception:\n            pass\n    objs = _salvage_plan(s)\n    return {\"plan\": objs} if objs else {}\n\ndef _cell(s):\n    return str(s or \"\").replace(\"\
+          |\", \"\\\\|\").replace(\"\\n\", \"<br>\")\n\ndef main(llm_text, user_answer, collect_content, today_index,\n         qbank_has, qbank_question, qbank_reference,\n         qbank_source, qbank_qtype, qbank_difficulty):\n    d = _parse(llm_text)\n    plan = d.get(\"plan\") or []\n    if not isinstance(plan, list):\n        plan = []\n    try:\n        idx = max(1, min(10, int(today_index or 1)))\n    except Exception:\n        idx = 1\n\n    use_qb = str(qbank_has or \"\") == \"yes\" and str(qbank_question or \"\").strip()\n    rows = [\"| 用户作答 | 参考答案 | 收藏内容 |\", \"|---|---|---|\"]\n    notes = []\n    for i in range(1, 11):\n        it = plan[i - 1] if i - 1 < len(plan) and isinstance(plan[i - 1], dict) else {}\n        ua = user_answer.strip() if (i == idx and user_answer.strip()) else \"（待作答）\"\n        ra = str(it.get(\"reference_answer\") or \"（暂无）\")\n        fc = str(it.get(\"favorite_content\") or collect_content or \"（暂无）\")\n        if i == idx and use_qb:\n           \
+          \ ra = str(qbank_reference or \"（暂无）\")\n        rows.append(\"| %s | %s | %s |\" % (_cell(ua), _cell(ra), _cell(fc)))\n        theme = str(it.get(\"theme\") or (\"第%d天复习\" % i))\n        note = str(it.get(\"study_note\") or \"（暂无）\")\n        if i == idx and use_qb:\n            note += \"\\n\\n> 今日练习题来自题库（%s），题目与采分点见下方自测卡/批改。\" % str(qbank_qtype or \"简答题\")\n        notes.append(\"### 第%d天 · %s\\n\\n%s\" % (i, theme, note))\n\n    if use_qb:\n        tq = str(qbank_question).strip()\n        tr = str(qbank_reference or \"\").strip()\n    else:\n        it = plan[idx - 1] if idx - 1 < len(plan) and isinstance(plan[idx - 1], dict) else {}\n        tq = str(it.get(\"question\") or \"\").strip()\n        tr = str(it.get(\"reference_answer\") or \"\").strip()\n\n    it = plan[idx - 1] if idx - 1 < len(plan) and isinstance(plan[idx - 1], dict) else {}\n    tf = str(it.get(\"favorite_content\") or collect_content or \"\").strip()\n\n    return {\n        \"table\": \"\\n\".join(rows),\n\
+          \        \"notes_md\": \"\\n\\n\".join(notes),\n        \"today_question\": tq,\n        \"today_reference\": tr,\n        \"today_favorite\": tf,\n        \"day_count\": str(len(plan)),\n    }\n"
+        code_language: python3
+        desc: 剥离思考块、解析题库题目并渲染 10 天笔记与三栏表
+        outputs:
+          day_count:
+            children: null
+            type: string
+          notes_md:
+            children: null
+            type: string
+          table:
+            children: null
+            type: string
+          today_favorite:
+            children: null
+            type: string
+          today_question:
+            children: null
+            type: string
+          today_reference:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 三栏表与笔记渲染
+        type: code
+        variables:
+        - value_selector:
+          - agg_plan_9034
+          - output
+          variable: llm_text
+        - value_selector:
+          - parse_9002
+          - user_answer
+          variable: user_answer
+        - value_selector:
+          - parse_9002
+          - collect_content
+          variable: collect_content
+        - value_selector:
+          - plan_9004
+          - today_index
+          variable: today_index
+        - value_selector:
+          - qbank_9021
+          - has_qbank
+          variable: qbank_has
+        - value_selector:
+          - qbank_9021
+          - question
+          variable: qbank_question
+        - value_selector:
+          - qbank_9021
+          - reference
+          variable: qbank_reference
+        - value_selector:
+          - qbank_9021
+          - source
+          variable: qbank_source
+        - value_selector:
+          - qbank_9021
+          - question_type
+          variable: qbank_qtype
+        - value_selector:
+          - qbank_9021
+          - difficulty
+          variable: qbank_difficulty
+      height: 96
+      id: render_9006
+      position:
+        x: 6578
+        y: 489.8333333333332
+      positionAbsolute:
+        x: 6578
+        y: 489.8333333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\nBS = chr(92)\nNL = chr(10)\n\ndef _cell(s):\n    return str(s or \"\").replace(\"|\", BS + \"|\").replace(NL, \"<br>\")\n\ndef _parse_db(s):\n    if isinstance(s, (list, dict)):\n        return s\n    t = str(s or \"\").strip()\n    if not t:\n        return []\n    try:\n        d = json.loads(t)\n        if isinstance(d, list):\n            return d\n        if isinstance(d, dict):\n            return d.get(\"result\") or d.get(\"items\") or []\n    except Exception:\n        pass\n    lines = [ln.strip() for ln in t.splitlines() if ln.strip().startswith(\"|\")]\n    if len(lines) >= 2:\n        def cells(ln):\n            return [c.strip().replace(BS + \"|\", \"|\") for c in ln.strip(\"|\").split(\"|\")]\n        head = cells(lines[0])\n        out = []\n        for ln in lines[2:]:\n            cs = cells(ln)\n            if len(cs) < len(head):\n                cs += [\"\"] * (len(head) - len(cs))\n            out.append(dict(zip(head, cs[:len(head)])))\n\
+          \        return out\n    return []\n\ndef _clean_state(s):\n    t = str(s or \"\").strip()\n    m = re.search(r\"Affected rows[:：]\\s*(\\d+)\", t)\n    if m:\n        return \"已写入错题本（%s 条）\" % m.group(1) if m.group(1) != \"0\" else \"未写入错题本\"\n    if \"回答正确\" in t:\n        return \"回答正确，未写入错题本\"\n    if \"未作答\" in t:\n        return \"未作答，未写入错题本\"\n    return t or \"（无）\"\n\ndef main(notes_md, table, db_body, report, db_state,\n         is_wrong, cur_question, cur_answer, cur_reference, has_answer):\n    items = _parse_db(db_body)\n    mrows = [\"| 题目 | 用户作答 | 参考答案 |\", \"|---|---|---|\"]\n    if str(is_wrong or \"\") == \"yes\" and str(cur_question or \"\").strip():\n        mrows.append(\"| %s | %s | %s |\" % (_cell(cur_question), _cell(cur_answer), _cell(cur_reference)))\n    for it in items:\n        if not isinstance(it, dict):\n            continue\n        title = it.get(\"question_title\") or it.get(\"题目\") or \"（题目）\"\n        ua = it.get(\"user_answer\") or it.get(\"\
+          answer\") or it.get(\"作答\") or \"（未记录）\"\n        ra = it.get(\"reference_answer\") or it.get(\"standard_answer\") or it.get(\"参考答案\") or \"（未记录）\"\n        mrows.append(\"| %s | %s | %s |\" % (_cell(title), _cell(ua), _cell(ra)))\n    if len(mrows) == 2:\n        mrows.append(\"| （暂无记录） | （暂无记录） | （暂无记录） |\")\n\n    if str(has_answer or \"\") == \"yes\":\n        final = \"## 作答批改\\n\\n%s\\n\\n## 错题本\\n\\n%s\\n\\n## 数据库回写\\n\\n%s\" % (\n            report or \"（暂无）\",\n            \"\\n\".join(mrows),\n            _clean_state(db_state),\n        )\n    else:\n        final = \"## 10天每日一问\\n\\n### 每日学习笔记\\n\\n%s\\n\\n### 三栏练习题表\\n\\n%s\\n\\n## 作答批改\\n\\n%s\\n\\n## 错题本\\n\\n%s\\n\\n## 数据库回写\\n\\n%s\" % (\n            notes_md or \"（暂无）\",\n            table or \"（暂无）\",\n            report or \"（暂无）\",\n            \"\\n\".join(mrows),\n            _clean_state(db_state),\n        )\n    return {\"final\": final, \"mistake_table\": \"\\n\".join(mrows)}\n"
+        code_language: python3
+        desc: 汇总笔记/三栏表/批改/错题本，清理数据库回写文案
+        outputs:
+          final:
+            children: null
+            type: string
+          mistake_table:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 两张表汇总
+        type: code
+        variables:
+        - value_selector:
+          - render_9006
+          - notes_md
+          variable: notes_md
+        - value_selector:
+          - render_9006
+          - table
+          variable: table
+        - value_selector:
+          - agg_source_9003h
+          - output
+          variable: db_body
+        - value_selector:
+          - agg_report_9014
+          - output
+          variable: report
+        - value_selector:
+          - agg_db_9015
+          - output
+          variable: db_state
+        - value_selector:
+          - judge_9010
+          - is_wrong
+          variable: is_wrong
+        - value_selector:
+          - judge_9010
+          - question_title
+          variable: cur_question
+        - value_selector:
+          - judge_9010
+          - wrong_answer
+          variable: cur_answer
+        - value_selector:
+          - judge_9010
+          - reference_answer
+          variable: cur_reference
+        - value_selector:
+          - parse_9002
+          - has_answer
+          variable: has_answer
+      height: 96
+      id: render_final_9016
+      position:
+        x: 9072
+        y: 867.9999999999999
+      positionAbsolute:
+        x: 9072
+        y: 867.9999999999999
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(question: str, reference: str, favorite: str) -> dict:\n    text = \"### 自测卡\\n\\n**题目**：%s\\n\\n**参考答案**：%s\\n\\n**收藏话术**：%s\\n\\n先自己作答，再把答案发给我即可批改。\" % (\n        question or \"（待生成）\",\n        reference or \"（暂无）\",\n        favorite or \"（暂无）\",\n    )\n    return {\"text\": text, \"db_state\": \"未作答，未写入错题本。\"}\n"
+        code_language: python3
+        desc: 不出批改，也不写数据库
+        outputs:
+          db_state:
+            children: null
+            type: string
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 未作答自测卡
+        type: code
+        variables:
+        - value_selector:
+          - render_9006
+          - today_question
+          variable: question
+        - value_selector:
+          - render_9006
+          - today_reference
+          variable: reference
+        - value_selector:
+          - render_9006
+          - today_favorite
+          variable: favorite
+      height: 80
+      id: selfcard_9009
+      position:
+        x: 8348
+        y: 624.3166666666665
+      positionAbsolute:
+        x: 8348
+        y: 624.3166666666665
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(question: str) -> dict:\n    return {\"text\": \"回答正确，未写入错题本。\\n- 题目：%s\" % (question or \"（今日题目）\")}\n"
+        code_language: python3
+        desc: 不写错题本，给出提示
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 答对跳过写库
+        type: code
+        variables:
+        - value_selector:
+          - render_9006
+          - today_question
+          variable: question
+      height: 80
+      id: skip_9013
+      position:
+        x: 8348
+        y: 830.6666666666666
+      positionAbsolute:
+        x: 8348
+        y: 830.6666666666666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: variables 为空，所有内容由聊天框 sys.query 提供
+        selected: false
+        title: 开始 · 无表单变量
+        type: start
+        variables:
+        - label: 用户ID
+          max_length: 32
+          options: []
+          required: false
+          type: text-input
+          variable: user_id
+        - label: 计划练习题
+          max_length: 2000
+          options: []
+          required: false
+          type: text-input
+          variable: practice_question
+        - label: 计划参考答案
+          max_length: 2000
+          options: []
+          required: false
+          type: text-input
+          variable: practice_reference
+        - label: 题目来源
+          max_length: 2000
+          options: []
+          required: false
+          type: text-input
+          variable: practice_source
+        - label: 题目ID
+          max_length: 2000
+          options: []
+          required: false
+          type: text-input
+          variable: practice_qid
+      height: 257
+      id: start_9001
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\n\ndef _sql(s):\n    return str(s or \"\").replace(\"\\\\\", \"\\\\\\\\\").replace(\"'\", \"''\").replace(\":\", \"\\\\:\")\n\n\ndef main(user_id: str, target_role: str, schedule_json: str) -> dict:\n    try:\n        uid = int(str(user_id).strip())\n    except Exception:\n        uid = 0\n    try:\n        plan = json.loads(schedule_json or \"[]\")\n    except Exception:\n        plan = []\n    role = _sql(target_role)[:100]\n    if uid <= 0 or not plan:\n        return {\"del_sql\": \"SELECT 1\", \"ins_sql\": \"SELECT 1\", \"row_count\": 0}\n    job_sub = \"COALESCE((SELECT id FROM job WHERE name = '%s' LIMIT 1), 1)\" % role\n    rows = []\n    for it in plan[:30]:\n        if not isinstance(it, dict):\n            continue\n        try:\n            day = int(it.get(\"day\") or 0)\n        except Exception:\n            day = 0\n        if day <= 0:\n            continue\n        focus = _sql(str(it.get(\"focus\") or \"\"))[:200]\n        kind = _sql(str(it.get(\"\
+          type\") or \"\"))[:50]\n        rule = _sql(str(it.get(\"rule\") or \"\"))[:400]\n        rows.append(\"(%d, %s, %d, '%s', '%s', '%s', 'exam')\" % (uid, job_sub, day, focus, kind, rule))\n    if not rows:\n        return {\"del_sql\": \"SELECT 1\", \"ins_sql\": \"SELECT 1\", \"row_count\": 0}\n    del_sql = \"DELETE FROM user_study_plan WHERE user_id = %d AND job_id = %s AND plan_source = 'exam'\" % (uid, job_sub)\n    ins_sql = \"INSERT INTO user_study_plan(user_id, job_id, plan_day, study_topic, study_note, practice_task, plan_source) VALUES \" + \", \".join(rows)\n    return {\"del_sql\": del_sql, \"ins_sql\": ins_sql, \"row_count\": len(rows)}\n"
+        code_language: python3
+        desc: 生成学习计划持久化 SQL（先删后插，按用户+岗位幂等）
+        outputs:
+          del_sql:
+            children: null
+            type: string
+          ins_sql:
+            children: null
+            type: string
+          row_count:
+            children: null
+            type: number
+        title: 代码 · 学习计划写库SQL
+        type: code
+        variables:
+        - value_selector:
+          - start_9001
+          - user_id
+          variable: user_id
+        - value_selector:
+          - parse_9002
+          - target_role
+          variable: target_role
+        - value_selector:
+          - plan_9004
+          - schedule_json
+          variable: schedule_json
+      height: 96
+      id: plan_sql_9020
+      position:
+        x: 2434
+        y: 223.1833333333332
+      positionAbsolute:
+        x: 2434
+        y: 223.1833333333332
+      type: custom
+      width: 242
+    - data:
+        default_value: []
+        desc: 写入 user_study_plan（失败不阻塞主流程）
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: 执行 · 清理旧学习计划
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#plan_sql_9020.del_sql#}}'
+        type: tool
+      height: 194
+      id: '1796202000001'
+      position:
+        x: 2776
+        y: 190.1833333333332
+      positionAbsolute:
+        x: 2776
+        y: 190.1833333333332
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value: []
+        desc: 写入 user_study_plan（失败不阻塞主流程）
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: 执行 · 写入学习计划
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#plan_sql_9020.ins_sql#}}'
+        type: tool
+      height: 194
+      id: '1796202000002'
+      position:
+        x: 3118
+        y: 222.5166666666665
+      positionAbsolute:
+        x: 3118
+        y: 222.5166666666665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value: []
+        desc: 优先复用当前练习题，否则按目标岗位从题库抽题
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: SQL · 抽取今日题目
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: "SELECT * FROM (\n  (SELECT 'state' AS qsource, source, qid AS question_id, question_title,\n          reference_answer AS standard_answer, question_type, difficulty\n   FROM user_exam_state\n   WHERE user_id = {{#start_9001.user_id#}}\n     AND ('{{#parse_9002.has_answer#}}' = 'yes'\n          OR REPLACE(target_role, ' ', '') = REPLACE('{{#parse_9002.target_role_sql#}}', ' ', ''))\n   LIMIT 1)\n  UNION ALL\n  (SELECT 'ia' AS qsource, 'ia' AS source, q.question_id, q.question_title,\n          q.scoring_points, '简答题' AS question_type, NULL AS difficulty\n   FROM ia_question q\n   JOIN ia_knowledge_point k ON k.kp_id = q.kp_id\n   JOIN ability a ON a.id = k.ability_id\n   JOIN job_ability ja ON ja.ability_id = a.id\n   JOIN job j ON j.id = ja.job_id\n   WHERE REPLACE(j.name, ' ', '') LIKE CONCAT('%', REPLACE('{{#parse_9002.target_role_sql#}}', ' ', ''), '%')\n     AND NOT EXISTS (SELECT 1 FROM user_exam_state s\n                     WHERE s.user_id = {{#start_9001.user_id#}}\n\
+              \                       AND ('{{#parse_9002.has_answer#}}' = 'yes'\n                            OR REPLACE(s.target_role, ' ', '') = REPLACE('{{#parse_9002.target_role_sql#}}', ' ', '')))\n   ORDER BY RAND()\n   LIMIT 1)\n  UNION ALL\n  (SELECT 'iq' AS qsource, 'iq' AS source, q.interview_qid, q.question_title,\n          q.standard_answer, q.question_type, q.difficulty\n   FROM interview_question q\n   WHERE NOT EXISTS (SELECT 1 FROM user_exam_state s\n                     WHERE s.user_id = {{#start_9001.user_id#}}\n                       AND ('{{#parse_9002.has_answer#}}' = 'yes'\n                            OR REPLACE(s.target_role, ' ', '') = REPLACE('{{#parse_9002.target_role_sql#}}', ' ', '')))\n   ORDER BY (\n     SELECT COUNT(*) FROM ability a\n     JOIN job_ability ja ON ja.ability_id = a.id\n     JOIN job j ON j.id = ja.job_id\n     WHERE REPLACE(j.name, ' ', '') LIKE CONCAT('%', REPLACE('{{#parse_9002.target_role_sql#}}', ' ', ''), '%')\n       AND (q.skill_tags\
+              \ LIKE CONCAT('%', a.name, '%')\n         OR q.job_tags LIKE CONCAT('%', a.name, '%')\n         OR q.question_title LIKE CONCAT('%', a.name, '%'))\n   ) DESC, RAND()\n   LIMIT 1)\n) t\nLIMIT 1;"
+        type: tool
+      height: 194
+      id: '1796203000001'
+      position:
+        x: 3460
+        y: 254.8499999999998
+      positionAbsolute:
+        x: 3460
+        y: 254.8499999999998
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef _rows(v):\n    rows = []\n    if isinstance(v, list):\n        for it in v:\n            if isinstance(it, dict):\n                r = it.get(\"result\")\n                if isinstance(r, list):\n                    rows.extend([x for x in r if isinstance(x, dict)])\n                elif \"question_title\" in it:\n                    rows.append(it)\n        return rows\n    if isinstance(v, dict):\n        r = v.get(\"result\")\n        if isinstance(r, list):\n            return [x for x in r if isinstance(x, dict)]\n        if \"question_title\" in v:\n            return [v]\n        return []\n    t = str(v or \"\").strip()\n    if not t:\n        return []\n    try:\n        return _rows(json.loads(t))\n    except Exception:\n        pass\n    lines = [ln.strip() for ln in t.splitlines() if ln.strip().startswith(\"|\")]\n    if len(lines) >= 2:\n        def cells(ln):\n            return [c.strip().replace(\"\\\\|\", \"|\") for c in ln.strip(\"|\").split(\"\
+          |\")]\n        head = cells(lines[0])\n        out = []\n        for ln in lines[2:]:\n            cs = cells(ln)\n            if len(cs) < len(head):\n                cs += [\"\"] * (len(head) - len(cs))\n            out.append(dict(zip(head, cs[:len(head)])))\n        return out\n    return []\n\ndef _ref(s):\n    t = str(s or \"\").strip()\n    try:\n        v = json.loads(t)\n        if isinstance(v, list):\n            items = [str(x).strip() for x in v if str(x).strip()]\n            if items:\n                return \"\\n\".join(\"- \" + x for x in items)\n    except Exception:\n        pass\n    return t\n\ndef main(q_json, q_text, practice_question, practice_reference, practice_source, practice_qid):\n    pq = str(practice_question or \"\").strip()\n    if pq:\n        qid = str(practice_qid or \"0\").strip()\n        if not qid.isdigit():\n            qid = \"0\"\n        return {\n            \"has_qbank\": \"yes\",\n            \"from_state\": \"no\",\n            \"\
+          source\": str(practice_source or \"plan\").strip() or \"plan\",\n            \"qid\": qid,\n            \"question\": pq,\n            \"reference\": str(practice_reference or \"\"),\n            \"question_type\": \"计划练习\",\n            \"difficulty\": \"\",\n        }\n    rows = _rows(q_json) or _rows(q_text)\n    row = rows[0] if rows else {}\n    qid = str(row.get(\"question_id\") or row.get(\"interview_qid\") or row.get(\"id\") or \"\").strip()\n    title = str(row.get(\"question_title\") or \"\").strip()\n    if not qid.isdigit() or not title:\n        return {\n            \"has_qbank\": \"no\", \"from_state\": \"no\", \"source\": \"\", \"qid\": \"\",\n            \"question\": \"\", \"reference\": \"\", \"question_type\": \"\", \"difficulty\": \"\",\n        }\n    return {\n        \"has_qbank\": \"yes\",\n        \"from_state\": \"yes\" if str(row.get(\"qsource\") or \"\") == \"state\" else \"no\",\n        \"source\": str(row.get(\"source\") or \"iq\"),\n        \"\
+          qid\": qid,\n        \"question\": title,\n        \"reference\": _ref(row.get(\"reference_answer\") or row.get(\"standard_answer\") or \"\"),\n        \"question_type\": str(row.get(\"question_type\") or \"\"),\n        \"difficulty\": str(row.get(\"difficulty\") or \"\"),\n    }\n"
+        code_language: python3
+        desc: 解析 SQL 结果，输出题目/采分点/来源
+        outputs:
+          difficulty:
+            children: null
+            type: string
+          from_state:
+            children: null
+            type: string
+          has_qbank:
+            children: null
+            type: string
+          qid:
+            children: null
+            type: string
+          question:
+            children: null
+            type: string
+          question_type:
+            children: null
+            type: string
+          reference:
+            children: null
+            type: string
+          source:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 题库题目解析
+        type: code
+        variables:
+        - value_selector:
+          - '1796203000001'
+          - json
+          variable: q_json
+        - value_selector:
+          - '1796203000001'
+          - text
+          variable: q_text
+        - value_selector:
+          - start_9001
+          - practice_question
+          variable: practice_question
+        - value_selector:
+          - start_9001
+          - practice_reference
+          variable: practice_reference
+        - value_selector:
+          - start_9001
+          - practice_source
+          variable: practice_source
+        - value_selector:
+          - start_9001
+          - practice_qid
+          variable: practice_qid
+      height: 80
+      id: qbank_9021
+      position:
+        x: 3802
+        y: 344.1833333333331
+      positionAbsolute:
+        x: 3802
+        y: 344.1833333333331
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def _sql(s):\n    return str(s or \"\").replace(\"\\\\\", \"\\\\\\\\\").replace(\"'\", \"''\").replace(\":\", \"\\\\:\")\n\ndef _num(s):\n    t = str(s or \"\").strip()\n    return t if t.isdigit() else \"0\"\n\ndef main(user_id, target_role, has_answer, from_state, source,\n         qid, question, reference, question_type, difficulty):\n    uid = _num(user_id)\n    if uid == \"0\":\n        return {\"state_sql\": \"SELECT 1;\"}\n    if str(has_answer or \"\") == \"yes\":\n        return {\"state_sql\": \"DELETE FROM user_exam_state WHERE user_id = %s;\" % uid}\n    if str(from_state or \"\") == \"yes\":\n        return {\"state_sql\": \"SELECT 1;\"}\n    qid_s = _num(qid)\n    if qid_s == \"0\":\n        return {\"state_sql\": \"SELECT 1;\"}\n    return {\"state_sql\": (\n        \"INSERT INTO user_exam_state(user_id, target_role, source, qid, question_title, reference_answer, question_type, difficulty) \"\n        \"VALUES (%s, '%s', '%s', %s, '%s', '%s', '%s', '%s') \"\n\
+          \        \"ON DUPLICATE KEY UPDATE target_role=VALUES(target_role), source=VALUES(source), qid=VALUES(qid), \"\n        \"question_title=VALUES(question_title), reference_answer=VALUES(reference_answer), \"\n        \"question_type=VALUES(question_type), difficulty=VALUES(difficulty);\"\n        % (uid, _sql(target_role)[:100], _sql(source), qid_s, _sql(question),\n           _sql(reference), _sql(question_type), _sql(difficulty))\n    )}\n"
+        code_language: python3
+        desc: 新题保存，作答后清理，实现跨轮次题目一致
+        outputs:
+          state_sql:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 练习题目状态SQL
+        type: code
+        variables:
+        - value_selector:
+          - start_9001
+          - user_id
+          variable: user_id
+        - value_selector:
+          - parse_9002
+          - target_role
+          variable: target_role
+        - value_selector:
+          - parse_9002
+          - has_answer
+          variable: has_answer
+        - value_selector:
+          - qbank_9021
+          - from_state
+          variable: from_state
+        - value_selector:
+          - qbank_9021
+          - source
+          variable: source
+        - value_selector:
+          - qbank_9021
+          - qid
+          variable: qid
+        - value_selector:
+          - qbank_9021
+          - question
+          variable: question
+        - value_selector:
+          - qbank_9021
+          - reference
+          variable: reference
+        - value_selector:
+          - qbank_9021
+          - question_type
+          variable: question_type
+        - value_selector:
+          - qbank_9021
+          - difficulty
+          variable: difficulty
+      height: 96
+      id: state_sql_9022
+      position:
+        x: 4144
+        y: 349.5166666666664
+      positionAbsolute:
+        x: 4144
+        y: 349.5166666666664
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value: []
+        desc: 写入/清理 user_exam_state（失败不阻塞）
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: SQL · 保存题目状态
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#state_sql_9022.state_sql#}}'
+        type: tool
+      height: 194
+      id: '1796203000002'
+      position:
+        x: 4486
+        y: 316.5166666666664
+      positionAbsolute:
+        x: 4486
+        y: 316.5166666666664
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case_plan_answer
+          conditions:
+          - comparison_operator: is
+            id: cond_plan_answer
+            value: 'yes'
+            varType: string
+            variable_selector:
+            - parse_9002
+            - has_answer
+          logical_operator: and
+        desc: 有作答：读取已生成计划，不再调用 LLM；无作答：生成新计划
+        logical_operator: and
+        selected: false
+        title: 条件分支 · 作答则读缓存计划
+        type: if-else
+      height: 192
+      id: branch_plan_9029
+      position:
+        x: 4828
+        y: 349.8499999999998
+      positionAbsolute:
+        x: 4828
+        y: 349.8499999999998
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value: []
+        desc: 读取 user_exam_plan 中该用户的 10 天计划
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: SQL · 读取缓存计划
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: SELECT plan_json FROM user_exam_plan WHERE user_id = {{#start_9001.user_id#}} LIMIT 1;
+        type: tool
+      height: 194
+      id: plan_read_9030
+      position:
+        x: 5532
+        y: 290.83333333333326
+      positionAbsolute:
+        x: 5532
+        y: 290.83333333333326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import base64\nimport json\n\ndef _rows(v):\n    rows = []\n    if isinstance(v, list):\n        for it in v:\n            if isinstance(it, dict):\n                r = it.get(\"result\")\n                if isinstance(r, list):\n                    rows.extend([x for x in r if isinstance(x, dict)])\n                elif \"plan_json\" in it:\n                    rows.append(it)\n        return rows\n    if isinstance(v, dict):\n        r = v.get(\"result\")\n        if isinstance(r, list):\n            return [x for x in r if isinstance(x, dict)]\n        if \"plan_json\" in v:\n            return [v]\n        return []\n    t = str(v or \"\").strip()\n    if not t:\n        return []\n    try:\n        return _rows(json.loads(t))\n    except Exception:\n        return []\n\ndef _dec(s):\n    t = str(s or \"\").strip()\n    if not t:\n        return \"\"\n    try:\n        d = base64.b64decode(t.encode(\"ascii\"), validate=True).decode(\"utf-8\")\n        if d.lstrip().startswith(\"\
+          {\"):\n            return d\n    except Exception:\n        pass\n    return t if t.lstrip().startswith(\"{\") else \"\"\n\ndef main(plan_json, plan_text):\n    rows = _rows(plan_json) or _rows(plan_text)\n    if rows:\n        return {\"plan_text\": _dec(rows[0].get(\"plan_json\") or \"\")}\n    return {\"plan_text\": _dec(plan_text)}\n"
+        code_language: python3
+        desc: 从 SQL 结果中取出 plan_json 原文
+        outputs:
+          plan_text:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 缓存计划解析
+        type: code
+        variables:
+        - value_selector:
+          - plan_read_9030
+          - json
+          variable: plan_json
+        - value_selector:
+          - plan_read_9030
+          - text
+          variable: plan_text
+      height: 80
+      id: plan_pack_9031
+      position:
+        x: 5874
+        y: 380.16666666666663
+      positionAbsolute:
+        x: 5874
+        y: 380.16666666666663
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import base64\n\ndef main(gen_text, user_id):\n    uid = str(user_id or \"\").strip()\n    text = str(gen_text or \"\").strip()\n    if not uid.isdigit() or not text:\n        return {\"save_sql\": \"SELECT 1;\"}\n    body = base64.b64encode(text.encode(\"utf-8\")).decode(\"ascii\")\n    return {\"save_sql\": (\n        \"INSERT INTO user_exam_plan(user_id, plan_json) VALUES (%s, '%s') \"\n        \"ON DUPLICATE KEY UPDATE plan_json=VALUES(plan_json);\"\n        % (uid, body)\n    )}\n"
+        code_language: python3
+        desc: 新生成的计划写入 user_exam_plan
+        outputs:
+          save_sql:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 计划缓存SQL
+        type: code
+        variables:
+        - value_selector:
+          - gen_9005
+          - text
+          variable: gen_text
+        - value_selector:
+          - start_9001
+          - user_id
+          variable: user_id
+      height: 80
+      id: plan_save_9032
+      position:
+        x: 5532
+        y: 612.8333333333333
+      positionAbsolute:
+        x: 5532
+        y: 612.8333333333333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value: []
+        desc: 保存/更新 user_exam_plan（失败不阻塞）
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          max: null
+          min: null
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_icon_dark: null
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: SQL · 写入计划缓存
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: ''
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          config_options:
+            type: constant
+            value: ''
+          db_uri:
+            type: constant
+            value: mysql+pymysql://<YOUR_DB_USER>:<YOUR_DB_PASSWORD>@<YOUR_MYSQL_HOST>:3306/job_parser
+          format:
+            type: constant
+            value: json
+          query:
+            type: mixed
+            value: '{{#plan_save_9032.save_sql#}}'
+        type: tool
+      height: 194
+      id: plan_save_tool_9033
+      position:
+        x: 5874
+        y: 569.1666666666666
+      positionAbsolute:
+        x: 5874
+        y: 569.1666666666666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings: null
+        desc: 新生成计划 / 缓存计划 二选一
+        output_type: string
+        selected: false
+        title: 变量聚合器 · 计划文本
+        type: variable-aggregator
+        variables:
+        - - gen_9005
+          - text
+        - - plan_pack_9031
+          - plan_text
+      height: 163
+      id: agg_plan_9034
+      position:
+        x: 6236
+        y: 429.1666666666665
+      positionAbsolute:
+        x: 6236
+        y: 429.1666666666665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 81.44527697608055
+      y: 86.84830957341086
+      zoom: 0.28717458874925883
+  rag_pipeline_variables: []

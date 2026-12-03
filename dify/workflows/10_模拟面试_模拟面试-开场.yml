@@ -1,0 +1,675 @@
+app:
+  description: 根据岗位技能列出可练习的能力，生成开场白
+  icon: 🎯
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: workflow
+  name: 模拟面试-开场
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1800000001-source-1800000002-target
+      selected: false
+      source: '1800000001'
+      sourceHandle: source
+      target: '1800000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1800000002-source-1800000003-target
+      selected: false
+      source: '1800000002'
+      sourceHandle: source
+      target: '1800000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1800000003-source-1800000004-target
+      selected: false
+      source: '1800000003'
+      sourceHandle: source
+      target: '1800000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1800000004-source-1800000005-target
+      selected: false
+      source: '1800000004'
+      sourceHandle: source
+      target: '1800000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 用户ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: user_id
+        - label: 岗位记录ID
+          max_length: 32
+          options: []
+          required: true
+          type: text-input
+          variable: job_id
+        - label: 岗位技能
+          max_length: 2000
+          options: []
+          required: true
+          type: paragraph
+          variable: skills
+      height: 161
+      id: '1800000001'
+      position:
+        x: 60
+        y: 300
+      positionAbsolute:
+        x: 60
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nimport json\n\n\ndef main(skills) -> dict:\n    def fail(msg):\n        return {\"ok\": \"0\", \"error\": msg, \"sql\": \"SELECT 1\", \"skills\": \"\"}\n\n    raw = skills\n    if isinstance(raw, str):\n        s = raw.strip()\n        try:\n            raw = json.loads(s)\n        except Exception:\n            raw = [x for x in s.replace(\"，\", \",\").split(\",\") if x.strip()]\n\n    if isinstance(raw, dict):\n        for k in (\"skills\", \"skill_tags\", \"list\"):\n            if isinstance(raw.get(k), list):\n                raw = raw[k]\n                break\n\n    if not isinstance(raw, list):\n        return fail(\"skills 格式不对，应传 JSON 数组\")\n\n    names = []\n    for x in raw:\n        v = str(x).strip()\n        if v and v not in names:\n            names.append(v)\n    if not names:\n        return fail(\"岗位技能为空\")\n\n    esc = [n.replace(\"'\", \"''\") for n in names]\n    in_list = \",\".join(\"'%s'\" % e for e in esc)\n    sql = (\"SELECT m.skill_name, a.id\
+          \ AS ability_id, a.name AS ability_name \"\n           \"FROM ia_skill_map m JOIN ability a ON a.id = m.ability_id \"\n           \"WHERE m.skill_name IN (%s) ORDER BY FIELD(m.skill_name, %s)\") % (in_list, in_list)\n    return {\"ok\": \"1\", \"error\": \"\", \"sql\": sql, \"skills\": json.dumps(names, ensure_ascii=False)}\n"
+        code_language: python3
+        desc: 把 skills 清洗成 IN 列表
+        outputs:
+          error:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: string
+          skills:
+            children: null
+            type: string
+          sql:
+            children: null
+            type: string
+        selected: true
+        title: 清洗技能 + 拼查询SQL
+        type: code
+        variables:
+        - value_selector:
+          - '1800000001'
+          - skills
+          variable: skills
+      height: 80
+      id: '1800000002'
+      position:
+        x: 380
+        y: 300
+      positionAbsolute:
+        x: 380
+        y: 300
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 技能词 -> 能力
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          max: null
+          min: null
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          max: null
+          min: null
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          max: null
+          min: null
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          max: null
+          min: null
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          max: null
+          min: null
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          max: null
+          min: null
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          max: null
+          min: null
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          max: null
+          min: null
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          max: null
+          min: null
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host:
+            type: constant
+            value: <YOUR_MYSQL_HOST>
+          db_name:
+            type: constant
+            value: Interview_Assistant
+          db_password:
+            type: constant
+            value: <YOUR_DB_PASSWORD>
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: constant
+            value: charset=utf8mb4
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: constant
+            value: <YOUR_DB_USER>
+          query_sql:
+            type: mixed
+            value: '{{#1800000002.sql#}}'
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=e40597f0-0559-4aad-973a-933858c34115&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_type: builtin
+        selected: false
+        title: 查技能映射
+        tool_configurations:
+          output_format:
+            type: constant
+            value: json
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: <YOUR_MYSQL_HOST>
+          db_name:
+            type: constant
+            value: job_parser
+          db_password:
+            type: constant
+            value: <YOUR_DB_PASSWORD>
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: constant
+            value: charset=utf8mb4
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: constant
+            value: <YOUR_DB_USER>
+          query_sql:
+            type: mixed
+            value: '{{#1800000002.sql#}}'
+        type: tool
+      height: 116
+      id: '1800000003'
+      position:
+        x: 700
+        y: 300
+      positionAbsolute:
+        x: 700
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\nimport json\n\n\ndef main(skills_norm, rows_raw) -> dict:\n    def fail(msg):\n        return {\"ok\": \"0\", \"error\": msg, \"opening\": \"\", \"abilities\": \"[]\", \"ability_ids\": \"\"}\n\n    try:\n        names = json.loads(skills_norm) if isinstance(skills_norm, str) else skills_norm\n    except Exception:\n        return fail(\"技能解析失败\")\n\n    def flatten(x):\n        out = []\n        if isinstance(x, str):\n            try:\n                x = json.loads(x)\n            except Exception:\n                return []\n        if isinstance(x, dict):\n            for k in (\"records\", \"json\", \"rows\", \"data\", \"result\", \"list\"):\n                if isinstance(x.get(k), list):\n                    return flatten(x[k])\n            return []\n        if isinstance(x, list):\n            for it in x:\n                if isinstance(it, dict) and isinstance(it.get(\"records\"), list):\n                    out.extend(flatten(it[\"records\"]))\n              \
+          \  elif isinstance(it, dict):\n                    out.append(it)\n                else:\n                    out.extend(flatten(it))\n        return out\n\n    rows = flatten(rows_raw)\n\n    order, amap = [], {}\n    for r in rows:\n        try:\n            aid = int(r.get(\"ability_id\"))\n        except Exception:\n            continue\n        sk = str(r.get(\"skill_name\") or \"\")\n        if aid not in amap:\n            amap[aid] = {\"ability_id\": aid, \"ability_name\": str(r.get(\"ability_name\") or \"\"), \"aliases\": []}\n            order.append(aid)\n        if sk and sk not in amap[aid][\"aliases\"]:\n            amap[aid][\"aliases\"].append(sk)\n\n    if not order:\n        return fail(\"岗位技能暂未收录到能力字典\")\n\n    abilities = [amap[a] for a in order]\n    shown = [a[\"ability_name\"] for a in abilities]\n    opening = (\"这个岗位需要这些技能：%s。你想从哪个能力开始练习？\"\n               % \"、\".join(shown))\n    return {\"ok\": \"1\", \"error\": \"\", \"opening\": opening,\n        \
+          \    \"abilities\": json.dumps(abilities, ensure_ascii=False),\n            \"ability_ids\": \",\".join(str(a) for a in order)}\n"
+        code_language: python3
+        desc: 去重保序，生成开场白
+        outputs:
+          abilities:
+            children: null
+            type: string
+          ability_ids:
+            children: null
+            type: string
+          error:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: string
+          opening:
+            children: null
+            type: string
+        selected: false
+        title: 整理能力清单 + 开场白
+        type: code
+        variables:
+        - value_selector:
+          - '1800000002'
+          - skills
+          variable: skills_norm
+        - value_selector:
+          - '1800000003'
+          - json
+          variable: rows_raw
+      height: 80
+      id: '1800000004'
+      position:
+        x: 1023.333333333333
+        y: 300
+      positionAbsolute:
+        x: 1023.333333333333
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1800000004'
+          - ok
+          variable: ok
+        - value_selector:
+          - '1800000004'
+          - error
+          variable: error
+        - value_selector:
+          - '1800000004'
+          - opening
+          variable: opening
+        - value_selector:
+          - '1800000004'
+          - abilities
+          variable: abilities
+        - value_selector:
+          - '1800000004'
+          - ability_ids
+          variable: ability_ids
+        selected: false
+        title: 结束
+        type: end
+      height: 192
+      id: '1800000005'
+      position:
+        x: 1338.3333333333335
+        y: 300
+      positionAbsolute:
+        x: 1338.3333333333335
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        author: itls
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"只保留数据库有的技能","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1796217919666'
+      position:
+        x: 388.33333333333337
+        y: 170.0000000000001
+      positionAbsolute:
+        x: 388.33333333333337
+        y: 170.0000000000001
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: itls
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"接收前一个节点的结果 就类似py return功能 返回到后端再返回到前端","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1796218215662'
+      position:
+        x: 1320.0000000000002
+        y: 181.66666666666677
+      positionAbsolute:
+        x: 1320.0000000000002
+        y: 181.66666666666677
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    viewport:
+      x: -297.9514699638646
+      y: -60.234011088938644
+      zoom: 0.6892190129982211
+  rag_pipeline_variables: []

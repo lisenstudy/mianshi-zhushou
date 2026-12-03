@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史做题</title>
+<link rel="stylesheet" href="review.css">
+<style>
+  .item{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none}
+  .w{flex:0 0 64px;text-align:center}
+  .w b{display:block;font-size:18px;line-height:1.2}
+  .w small{font-size:11px;color:var(--sub)}
+  .w.g b{color:var(--ok)} .w.y b{color:var(--warn)} .w.r b{color:var(--bad)} .w.n b{color:#94a3b8}
+  .q{flex:1}
+  .q .t{font-size:14px;line-height:1.7}
+  .q .m{font-size:12px;color:var(--sub);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">历史<span>做题</span></div>
+    <div>
+      <a class="btn ghost" id="rep">掌握报告</a>
+      <a class="btn ghost" id="back">返回岗位</a>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2 id="title">—</h2>
+    <p class="hint">按本题权重从低到高排列，错题在前。权重 1.0 优秀 / 0.7 普通 / 0.4 不熟悉 / 0 完全不懂。</p>
+    <div id="list"><div class="muted">加载中…</div></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const Q=new URLSearchParams(location.search);
+const jid=Q.get('job_record_id')||'';
+const job=Q.get('job')||'';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#rep').href=`review-report.html?job_record_id=${encodeURIComponent(jid)}&job=${encodeURIComponent(job)}&v=20261202k`;
+$('#back').href='index.html?module=jobs&v=20261202k';
+$('#title').textContent = job ? job+' · 历史做题' : '历史做题';
+if (!jid) {
+  $('#list').innerHTML = '<div class="muted">参数缺失，请从岗位列表点击「掌握报告」进入。</div>';
+  throw new Error('missing job_record_id');
+}
+
+const LV={1:'优秀',0.7:'普通',0.4:'不熟悉',0:'完全不懂'};
+fetch(`/api/review/history?job_record_id=${encodeURIComponent(jid)}`, {credentials:'same-origin'}).then(async r=>{
+  if (r.status === 401) { location.href='/login.html'; throw new Error('未登录'); }
+  const d = await r.json().catch(()=>({message:'返回不是 JSON'}));
+  if (!r.ok || d.code !== 200) throw new Error(d.message || ('HTTP '+r.status));
+  return d.data;
+}).then(d=>{
+  const items=d.items||[];
+  if(!items.length){ $('#list').innerHTML='<div class="muted">还没有做题记录，先去模拟练习答几题吧。</div>'; return; }
+  $('#list').innerHTML=items.map(x=>{
+    const w=Number(x.weight);
+    const c = w>=1 ? 'g' : w>=0.7 ? 'g' : w>=0.4 ? 'y' : 'r';
+    const cls = w>=0.7 ? 'g' : w>=0.4 ? 'y' : 'r';
+    return `<div class="item">
+      <div class="w ${cls}"><b>${w.toFixed(1)}</b><small>${LV[w]||''}</small></div>
+      <div class="q">
+        <div class="t">${esc(x.question)}</div>
+        <div class="m"><span>${esc(x.ability_name)} · ${esc(x.kp_name)}</span><span>${esc(x.time)}</span></div>
+      </div></div>`;
+  }).join('');
+}).catch(e=>{ $('#list').innerHTML=`<div class="muted">读取失败：${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

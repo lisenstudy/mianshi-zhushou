@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 面试综合助手</title>
+  <link rel="stylesheet" href="/style.css?v=20261202o" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-shell">
+      <section class="login-hero">
+        <div class="login-hero-badge">✦ AI Interview Copilot</div>
+        <h2>面试综合助手</h2>
+        <p>从能力画像、岗位解析到学习计划和模拟面试，一站式准备你的下一场面试。</p>
+        <div class="login-hero-points">
+          <span>🧭 能力画像</span>
+          <span>📅 7 天计划</span>
+          <span>🎯 模拟面试</span>
+          <span>📚 智能题库</span>
+        </div>
+      </section>
+
+      <div class="login-card">
+        <div class="login-logo">🎯</div>
+        <h1 class="login-title">欢迎回来</h1>
+        <p class="login-sub">登录后继续你的面试准备</p>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="username">用户名</label>
+            <input id="username" name="username" type="text" placeholder="请输入用户名" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-block" id="loginBtn" type="submit">登 录</button>
+          <div class="login-error" id="loginError"></div>
+        </form>
+
+        <div class="login-tips">
+          演示账号：<b>admin</b> / <b>123456</b><br />
+          也可以使用：demo / 123456
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const btn = document.getElementById('loginBtn');
+    const errBox = document.getElementById('loginError');
+
+    function showError(msg) {
+      errBox.textContent = msg;
+      errBox.style.display = 'block';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.style.display = 'none';
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      if (!username || !password) {
+        showError('请输入用户名和密码');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '登录中…';
+      try {
+        const resp = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+          credentials: 'same-origin',
+        });
+        const data = await resp.json();
+        if (resp.ok && data.code === 200) {
+          location.href = '/index.html';
+        } else {
+          showError(data.message || '登录失败');
+        }
+      } catch (err) {
+        showError('网络错误，请检查服务是否启动');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '登 录';
+      }
+    });
+  </script>
+</body>
+</html>

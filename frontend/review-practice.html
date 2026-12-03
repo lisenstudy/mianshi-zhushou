@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模拟练习 · 面试官</title>
+<link rel="stylesheet" href="review.css">
+<style>
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .top .meta{font-size:12px;color:var(--sub)}
+  .chat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:520px}
+  .msgs{flex:1;overflow-y:auto;padding:20px}
+  .row{display:flex;gap:10px;margin-bottom:16px;align-items:flex-start}
+  .row.me{flex-direction:row-reverse}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary-weak);color:var(--primary);
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 32px}
+  .row.me .avatar{background:#e8f5ec;color:var(--ok)}
+  .bubble{max-width:78%;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;
+    padding:11px 14px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .row.me .bubble{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .sys{text-align:center;margin:6px 0 16px}
+  .sys span{display:inline-block;background:#f1f5f9;color:#64748b;font-size:12px;
+    padding:4px 12px;border-radius:14px;max-width:90%}
+  .qmeta{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .qtext{font-size:14.5px;line-height:1.75}
+  .sc-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .sc-num{font-size:26px;font-weight:700;color:var(--primary)}
+  .sc-num.ok{color:var(--ok)} .sc-num.warn{color:var(--warn)} .sc-num.bad{color:var(--bad)}
+  .hits{list-style:none;padding:0;margin:8px 0 4px;font-size:12.5px}
+  .hits li{padding:3px 0;color:#334155;display:flex;gap:7px}
+  .hits .i{flex:0 0 16px;text-align:center}
+  .hits .hit .i{color:var(--ok)} .hits .partial .i{color:var(--warn)} .hits .miss .i{color:#b0b8c4}
+  .exp{font-size:13.5px;color:#334155;background:#fbfcfe;border-left:3px solid #bcd0f7;
+    padding:8px 12px;margin:10px 0;border-radius:0 8px 8px 0;line-height:1.75}
+  .kp{font-size:12px;color:var(--sub);margin-top:6px}
+  .next{margin-top:10px}
+  .composer{border-top:1px solid var(--line);padding:12px 14px;background:#fff;border-radius:0 0 var(--radius) var(--radius)}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .quick button{font-size:12px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);
+    background:#fbfcfe;color:var(--sub);cursor:pointer;font-family:inherit}
+  .quick button:hover{border-color:#bcd0f7;color:var(--primary);background:var(--primary-weak)}
+  .inputline{display:flex;gap:10px;align-items:flex-end}
+  textarea{flex:1;min-height:44px;max-height:120px;padding:10px 13px;border:1px solid var(--line);
+    border-radius:10px;font-family:inherit;font-size:14px;resize:none;outline:none;background:#fbfcfe}
+  textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px var(--primary-weak)}
+  textarea:disabled{background:#f4f6fa;color:#9aa5b5;cursor:not-allowed}
+  .typing{color:var(--sub);font-size:12px;display:flex;align-items:center;gap:7px;padding:0 0 10px 42px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#9fb4d8;animation:bl 1s infinite}
+  .dot:nth-child(2){animation-delay:.15s} .dot:nth-child(3){animation-delay:.3s}
+  @keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+  .chips-wrap{padding:11px 14px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:900px">
+  <header>
+    <div class="brand">模拟<span>面试官</span></div>
+    <div class="top">
+      <span class="meta" id="jobMeta"></span>
+      <a class="btn ghost" id="reportLink" href="#">掌握报告</a>
+      <a class="btn ghost" id="backLink" href="index.html">返回列表</a>
+    </div>
+  </header>
+
+  <div class="chat">
+    <div class="msgs" id="msgs"></div>
+    <div class="typing hide" id="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span> 面试官正在思考…</div>
+    <div class="composer">
+      <div class="quick hide" id="quick">
+        <button data-act="skip">跳过这个知识点</button>
+        <button data-act="switch">换个能力</button>
+        <button data-act="end">结束面试</button>
+      </div>
+      <div class="inputline">
+        <textarea id="input" placeholder="输入你的回答…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button class="btn" id="send" style="height:44px">发送</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const Q = new URLSearchParams(location.search);
+const S = {
+  jobRecordId: Q.get('job_record_id') || '',
+  jobTitle: Q.get('job') || '',
+  abilities: [], abilityIds: '',
+  currentAbility: 0, currentAbilityName: '',
+  excluded: new Set(), asked: new Set(),
+  question: null, mode: 'wait', busy: false, ended: false
+};
+
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#jobMeta').textContent = S.jobTitle ? S.jobTitle : ('岗位 ' + S.jobRecordId);
+$('#reportLink').href = `review-report.html?job_record_id=${encodeURIComponent(S.jobRecordId)}&job=${encodeURIComponent(S.jobTitle)}&v=20261202k`;
+$('#backLink').href = 'index.html?module=jobs&v=20261202k';
+if (!S.jobRecordId) {
+  document.body.innerHTML = '<div class="wrap"><div class="card"><h2>参数缺失</h2><p class="hint">请从岗位列表点击「开始练习」进入。</p><p><a class="btn" href="index.html?module=jobs">返回岗位列表</a></p></div></div>';
+  throw new Error('missing job_record_id');
+}
+
+function scroll(){ const m=$('#msgs'); m.scrollTop = m.scrollHeight; }
+function bot(html){ const d=document.createElement('div'); d.className='row';
+  d.innerHTML=`<div class="avatar">🎤</div><div class="bubble">${html}</div>`;
+  $('#msgs').appendChild(d); scroll(); return d; }
+function me(text){ const d=document.createElement('div'); d.className='row me';
+  d.innerHTML=`<div class="avatar">🙋</div><div class="bubble">${esc(text)}</div>`;
+  $('#msgs').appendChild(d); scroll(); }
+function sys(text){ const d=document.createElement('div'); d.className='sys';
+  d.innerHTML=`<span>${esc(text)}</span>`; $('#msgs').appendChild(d); scroll(); }
+function typing(on){ $('#typing').classList.toggle('hide', !on); scroll(); }
+function busy(on){ S.busy=on; $('#send').disabled=on; }
+
+async function post(url, body){
+  const r = await fetch(url, {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const d = await r.json().catch(()=>({message:'返回不是 JSON'}));
+  if (r.status === 401) { location.href = '/login.html'; throw new Error('未登录'); }
+  if(!r.ok || d.code !== 200) throw new Error(d.message || ('HTTP '+r.status));
+  return d.data;
+}
+
+// ---------- 开场 ----------
+async function open(){
+  typing(true);
+  try{
+    const o = await post('/api/review/open', {job_record_id: Number(S.jobRecordId)});
+    typing(false);
+    if(o.ok !== '1'){ bot('这个岗位暂时没法开始练习：' + esc(o.error||'未知原因')); return; }
+    S.abilities = JSON.parse(o.abilities || '[]');
+    S.abilityIds = o.ability_ids || '';
+    bot(esc(o.opening));
+    showAbilityChips();
+    S.mode = 'choose';
+  }catch(e){ typing(false); bot('开场失败：' + esc(e.message)); }
+}
+
+function showAbilityChips(){
+  const wrap = document.createElement('div');
+  wrap.className = 'row';
+  wrap.innerHTML = `<div class="avatar">🎤</div><div class="bubble chips-wrap">
+     <div class="muted" style="margin-bottom:8px">点一个能力，或者直接说出来</div>
+     <div class="chips">${S.abilities.map(a=>`<span class="chip" data-id="${a.ability_id}" data-name="${esc(a.ability_name)}">${esc(a.ability_name)}</span>`).join('')}</div>
+   </div>`;
+  $('#msgs').appendChild(wrap);
+  wrap.querySelectorAll('.chip').forEach(el => el.onclick = () => chooseAbility(el.dataset.id, el.dataset.name));
+  scroll();
+}
+
+function matchAbility(text){
+  const t = String(text).toLowerCase().replace(/\s+/g,'');
+  let hit = S.abilities.find(a => a.ability_name.toLowerCase().replace(/\s+/g,'') === t);
+  if(hit) return hit;
+  hit = S.abilities.find(a => (a.aliases||[]).some(x => x.toLowerCase().replace(/\s+/g,'') === t));
+  if(hit) return hit;
+  hit = S.abilities.find(a => t.includes(a.ability_name.toLowerCase().replace(/\s+/g,''))
+        || (a.aliases||[]).some(x => t.includes(x.toLowerCase().replace(/\s+/g,''))));
+  return hit || null;
+}
+
+// 从一句话里找用户点名要练的能力：取出现位置最靠后的那个，并排除当前能力
+function pickAbilityFromText(text, excludeId){
+  const t = String(text || '').toLowerCase().replace(/\s+/g, '');
+  let best = '', bestPos = -1;
+  (S.abilities || []).forEach(a => {
+    if (excludeId && String(a.ability_id) === String(excludeId)) return;
+    const names = [a.ability_name].concat(a.aliases || [])
+      .map(x => String(x).toLowerCase().replace(/\s+/g, '')).filter(Boolean);
+    names.forEach(n => {
+      const i = t.lastIndexOf(n);
+      if (i > bestPos) { bestPos = i; best = String(a.ability_id); }
+    });
+  });
+  return best;
+}
+
+async function chooseAbility(id, name){
+  if(S.busy || S.ended) return;
+  S.currentAbility = parseInt(id,10);
+  S.currentAbilityName = name;
+  S.excluded.clear();
+  me('我想从「' + name + '」开始练');
+  await nextQuestion();
+}
+
+// ---------- 出题 ----------
+async function nextQuestion(){
+  if(S.busy || S.ended) return;
+  busy(true); typing(true); $('#quick').classList.add('hide');
+  try{
+    const o = await post('/api/review/question', {
+      job_record_id: Number(S.jobRecordId),
+      ability_ids:S.abilityIds,
+      ability_id: String(S.currentAbility || ''),
+      excluded_kp_ids: [...S.excluded],
+      asked_question_ids: [...S.asked],
+      switch_from: S.switchFrom || '',
+      prefer_ability_id: S.switchTarget || ''
+    });
+    S.switchFrom = ''; S.switchTarget = '';
+    typing(false); busy(false);
+    if(o.ok !== '1'){ bot('取题失败：' + esc(o.error||'未知原因')); return; }
+
+    if(o.status === 'all_done' || o.status === 'no_ability'){
+      sys(o.notice || '没有更多题目了');
+      bot('本次练习到这里，你可以去<a href="' + $('#reportLink').getAttribute('href') + '">掌握报告</a>看看结果。');
+      S.ended = true; $('#send').disabled = true; $('#input').disabled = true; return;
+    }
+
+    if(o.notice) sys(o.notice);
+    if(o.ability_id && String(o.ability_id) !== String(S.currentAbility)){
+      S.currentAbility = parseInt(o.ability_id,10);
+      S.currentAbilityName = o.ability_name;
+      S.excluded.clear();
+    }
+    S.question = o;
+    S.mode = 'answer';
+    bot(`<div class="qmeta">${esc(o.ability_name)} · ${esc(o.kp_name)} · 本知识点第 ${(+o.kp_done)+1} 题（题库 ${o.kp_bank} 题）</div>
+         <div class="qtext">${esc(o.question_title)}</div>`);
+    $('#quick').classList.remove('hide');
+  }catch(e){
+    typing(false); busy(false);
+    bot('取题失败：' + esc(e.message));
+  }
+}
+
+// ---------- 作答 ----------
+async function sendAnswer(text){
+  if(S.busy || S.ended || !text.trim()) return;
+  if(S.mode === 'choose'){
+    const a = matchAbility(text);
+    if(!a){ bot('没听清是哪个能力，从上面列出的里面挑一个，或者直接把名字打出来。'); return; }
+    me(text); await chooseAbility(a.ability_id, a.ability_name); return;
+  }
+  if(S.mode !== 'answer' || !S.question){ bot('先点「下一题」继续，或者说「换个能力」。'); return; }
+
+  me(text);
+  $('#input').value = '';
+  busy(true); typing(true); $('#quick').classList.add('hide');
+  try{
+    const o = await post('/api/review/answer', {
+      job_record_id: Number(S.jobRecordId),
+      question_id:S.question.question_id, user_input:text});
+    typing(false); busy(false);
+
+    if(o.type === 'end'){
+      bot(esc(o.explanation || '好的，现在可以退出该页面了。'));
+      S.ended = true; $('#send').disabled = true; $('#input').disabled = true; return;
+    }
+    if(o.type === 'skip_kp'){
+      sys('好的，这个知识点跳过');
+      S.excluded.add(String(S.question.kp_id));
+      S.mode='wait'; await nextQuestion(); return;
+    }
+    if(o.type === 'switch_ability'){
+      sys('好的，换个方向');
+      const from = S.question ? String(S.question.ability_id || '') : '';
+      S.switchFrom = from;
+      S.switchTarget = pickAbilityFromText(text, from);
+      S.excluded.clear(); S.mode='wait';
+      await nextQuestion(); return;
+    }
+
+    // 正常作答
+    S.asked.add(String(S.question.question_id));
+    renderScore(o);
+    S.mode = 'next';
+    $('#quick').classList.add('hide');
+  }catch(e){
+    typing(false); busy(false);
+    bot('提交失败：' + esc(e.message));
+  }
+}
+
+function renderScore(o){
+  let hits = [];
+  try{ hits = JSON.parse(o.hits || '[]'); }catch(e){}
+  const cls = o.score >= 80 ? 'ok' : o.score >= 60 ? '' : o.score >= 30 ? 'warn' : 'bad';
+  const tag = o.score >= 80 ? 'ok' : o.score >= 60 ? '' : o.score >= 30 ? 'warn' : 'bad';
+  const icon = {hit:'✓', partial:'◐', miss:'✗'};
+  const rows = hits.map(h => `<li class="${h.status}"><span class="i">${icon[h.status]||'·'}</span><span>${esc(h.point)}</span></li>`).join('');
+  const d = bot(`
+    <div class="sc-head"><span class="sc-num ${cls}">${esc(o.score)}</span>
+      <span class="tag ${tag}">${esc(o.level)}</span>
+      <span class="muted">本题权重 ${esc(o.weight)}</span></div>
+    <ul class="hits">${rows}</ul>
+    <div class="exp">${esc(o.explanation)}</div>
+    <div class="kp">归属：${esc(o.ability_name)} · ${esc(o.kp_name)}</div>
+    <button class="btn next">下一题</button>`);
+  d.querySelector('.next').onclick = (ev) => { ev.target.disabled = true; nextQuestion(); };
+}
+
+// ---------- 交互 ----------
+$('#send').onclick = () => sendAnswer($('#input').value);
+$('#input').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendAnswer($('#input').value); }
+});
+document.querySelectorAll('#quick button').forEach(b => b.onclick = () => {
+  const map = {skip:'这个知识点先跳过吧，换一个', switch:'我想换个能力', end:'结束面试吧'};
+  sendAnswer(map[b.dataset.act]);
+});
+
+open();
+</script>
+</body>
+</html>

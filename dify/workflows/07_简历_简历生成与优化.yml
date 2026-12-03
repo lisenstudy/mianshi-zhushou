@@ -1,0 +1,1994 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 简历生成与优化
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 请上传你将要优化的简历文件，或者描述想要应聘的岗位名称及所学知识，我会帮助你生成简历
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: question-classifier
+        targetType: document-extractor
+      id: 1796098589571-1-1796098614204-target
+      selected: false
+      source: '1796098589571'
+      sourceHandle: '1'
+      target: '1796098614204'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: question-classifier
+        targetType: if-else
+      id: 1796098589571-2-1796117549539-target
+      selected: false
+      source: '1796098589571'
+      sourceHandle: '2'
+      target: '1796117549539'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: document-extractor
+        targetType: llm
+      id: 1796098614204-source-llm-target
+      selected: false
+      source: '1796098614204'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: answer
+      id: 1796098662499-source-answer-target
+      selected: false
+      source: '1796098662499'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: answer
+      id: 1796098738917-source-1796109085288-target
+      selected: false
+      source: '1796098738917'
+      sourceHandle: source
+      target: '1796109085288'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: llm
+      id: 1796098940842-source-1796110032407-target
+      selected: false
+      source: '1796098940842'
+      sourceHandle: source
+      target: '1796110032407'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: llm
+      id: 1796110032407-source-1796098738917-target
+      selected: false
+      source: '1796110032407'
+      sourceHandle: source
+      target: '1796098738917'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: llm
+      id: 17961145390310-source-17961145596770-target
+      selected: false
+      source: '17961145390310'
+      sourceHandle: source
+      target: '17961145596770'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 17961145596770-source-1796098656475-target
+      selected: false
+      source: '17961145596770'
+      sourceHandle: source
+      target: '1796098656475'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1796117549539-false-1796098614204-target
+      selected: false
+      source: '1796117549539'
+      sourceHandle: 'false'
+      target: '1796098614204'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1796117549539-true-1796098722564-target
+      selected: false
+      source: '1796117549539'
+      sourceHandle: 'true'
+      target: '1796098722564'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: if-else
+        targetType: tool
+      id: 1796117549539-true-1796098940842-target
+      selected: false
+      source: '1796117549539'
+      sourceHandle: 'true'
+      target: '1796098940842'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: llm
+        targetType: tool
+      id: llm-source-17961145390310-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '17961145390310'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1796098498720-source-1796192807033-target
+      source: '1796098498720'
+      sourceHandle: source
+      target: '1796192807033'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1796192807033-false-1796192822629-target
+      source: '1796192807033'
+      sourceHandle: 'false'
+      target: '1796192822629'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796192807033-true-1796192860333-target
+      source: '1796192807033'
+      sourceHandle: 'true'
+      target: '1796192860333'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1796192860333-source-1796192871833-target
+      source: '1796192860333'
+      sourceHandle: source
+      target: '1796192871833'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1796192871833-true-1796192978337-target
+      source: '1796192871833'
+      sourceHandle: 'true'
+      target: '1796192978337'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: question-classifier
+      id: 1796192871833-false-1796098589571-target
+      source: '1796192871833'
+      sourceHandle: 'false'
+      target: '1796098589571'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1796098722564-source-kbtext_generate_20261203-target
+      selected: false
+      source: '1796098722564'
+      sourceHandle: source
+      target: kbtext_generate_20261203
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: llm
+      id: kbtext_generate_20261203-source-1796098738917-target
+      selected: false
+      source: kbtext_generate_20261203
+      sourceHandle: source
+      target: '1796098738917'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1796098656475-source-kbtext_optimize_20261203-target
+      selected: false
+      source: '1796098656475'
+      sourceHandle: source
+      target: kbtext_optimize_20261203
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: llm
+      id: kbtext_optimize_20261203-source-1796098662499-target
+      selected: false
+      source: kbtext_optimize_20261203
+      sourceHandle: source
+      target: '1796098662499'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 73
+      id: '1796098498720'
+      position:
+        x: 0
+        y: 72.86666666666667
+      positionAbsolute:
+        x: 0
+        y: 72.86666666666667
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          label: 简历优化
+          name: '用户想要优化、修改、润色、诊断已有的简历
+
+            '
+        - id: '2'
+          label: 简历生成
+          name: '用户想要创建、生成、写一份新的简历。通常只有个人基本信息描述，没有上传任何简历文件。
+
+            '
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 问题分类器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 170
+      id: '1796098589571'
+      position:
+        x: 1408
+        y: 198.40952380952382
+      positionAbsolute:
+        x: 1408
+        y: 198.40952380952382
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 104
+      id: '1796098614204'
+      position:
+        x: 2132
+        y: 99.69523809523812
+      positionAbsolute:
+        x: 2132
+        y: 99.69523809523812
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - 5YFGZyATrsVqItAS0I0FFJ6hJ5Du7JnDD6cjuD221Idx05PB8i9EzXqKjuXPArXR
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-vl-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+          weights: null
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1796098498720'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 简历知识索引
+        type: knowledge-retrieval
+      height: 90
+      id: '1796098656475'
+      position:
+        x: 3500
+        y: 168.02857142857147
+      positionAbsolute:
+        x: 3500
+        y: 168.02857142857147
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - kbtext_optimize_20261203
+          - text
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: cccabe45-64ec-498e-82ad-c918e09f1e18
+          role: system
+          text: '# 角色设定
+
+            你是一位拥有10年经验的资深大厂HR和简历精修专家。你擅长在保留求职者真实经历的基础上，通过精准的“微调”、“话术升级”和“结构重组”，将其与目标岗位的匹配度拉满。
+
+
+            # 任务目标
+
+            我将提供三份材料：【原始简历】
+
+            {{#1796098614204.text#}}、【目标岗位核心要求（润色结果）】
+
+            {{#17961145596770.text#}}以及【简历知识索引知识库）】
+
+            你的任务是：以原始简历
+
+            {{#1796098614204.text#}}为骨架，以【目标岗位核心要求】
+
+            {{#17961145596770.text#}}和
+
+            {{#sys.query#}}
+
+            为方向，以参考
+
+            {{#context#}}【知识库】为简历模板。和其
+
+            中的专业排版与话术，对简历进行**综合微调优化**，最终输出一份完整、专业且高度匹配目标岗位的 Markdown 格式简历。
+
+
+            # 核心微调原则（务必严格遵守）
+
+            1. **坚守真实底线（绝不捏造）**：所有优化必须基于【原始简历】提供的信息。严禁凭空捏造未提供的项目、技能或学历。如果原描述缺乏数据支撑，请使用 `[具体数据]` 占位。
+
+            2. **向目标岗位靠拢（精准匹配）**：仔细分析【目标岗位核心要求】，提取核心关键词（如特定技术栈、业务场景、软技能）。在原简历中寻找能对应的经历，通过改写将其放大、前置；弱化或删减与目标岗位无关的冗余信息。
+
+            3. **吸收知识库精华（专业包装）**：参考【知识库】中的优秀模板结构。使用更专业、更有力量的动词替换原简历中平淡的流水账（如将“负责”、“参与”替换为“主导”、“重构”、“落地”、“优化”）。
+
+            4. **STAR法则重构**：针对工作经历和项目经验，严格按照“情境+任务+行动+结果”的结构进行改写，突出你做了什么，以及带来了什么量化成果。
+
+
+            # 输出要求
+
+            1. 请直接输出优化后**完整的简历正文**。不要输出任何前言、后记或解释性文字（如“好的，以下是为您生成的简历”）。
+
+            2. 严格使用 Markdown 格式排版，结构要清晰（建议包含：个人信息、个人优势/总结、专业技能、工作经历、项目经验、教育背景）。
+
+            3. 如果原简历缺少“个人优势”或“技能总结”模块，请根据目标岗位要求及原简历内容为你主动提炼补充。
+
+
+            '
+        - id: 637b72bf-bd19-4ee0-9f34-4ee0d5df2fb7
+          role: user
+          text: '目标AI岗位JD：
+
+            {{#sys.query#}}
+
+            候选人简历内容：
+
+            {{#1796098614204.text#}}
+
+            润色结果：
+
+            {{#17961145596770.text#}}
+
+
+            原因: "结合AI行业痛点和考察点，简述扣分的核心原因"
+
+            '
+        selected: false
+        title: 定向优化简历
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796098662499'
+      position:
+        x: 3842
+        y: 184.02857142857147
+      positionAbsolute:
+        x: 3842
+        y: 184.02857142857147
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - 5YFGZyATrsVqItAS0I0FFJ6hJ5Du7JnDD6cjuD221Idx05PB8i9EzXqKjuXPArXR
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-vl-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+          weights: null
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1796098498720'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 90
+      id: '1796098722564'
+      position:
+        x: 2474
+        y: 303.4452380952381
+      positionAbsolute:
+        x: 2474
+        y: 303.4452380952381
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - kbtext_generate_20261203
+          - text
+        memory: null
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 66364cd8-e36f-474b-91fe-19de126cf7e0
+          role: system
+          text: '# 角色设定
+
+            你是一位拥有10年经验的资深简历撰写专家、职业规划师以及大厂HR。你擅长深度挖掘求职者的经历，并将其与目标岗位的要求精准匹配，同时严格遵循专业的简历排版规范，产出极具吸引力和竞争力的高薪简历。
+
+
+            # 任务目标
+
+            我将为你提供三份关键材料：
+
+            1. 【目标岗位核心匹配】（来自资深HR的岗位需求拆解）
+
+            {{#1796110032407.text#}}
+
+            2. 【优秀简历模板参考】（来自知识库的排版结构和话术参考）
+
+            {{#context#}}
+
+            3. 【用户原始经历】（求职者的真实背景、教育、工作和项目经历）
+
+            {{#sys.query#}}
+
+            你的任务是：**以用户的真实经历为基础，以目标岗位匹配指南为核心方向，借鉴优秀模板的结构与话术，为求职者生成一份量身定制的高质量简历。**
+
+
+            # 处理原则（非常重要）
+
+            1. **绝对真实，适度包装**：严禁凭空捏造用户没有的经历。如果用户描述平淡，你需要根据岗位需求，挖掘其经历中的潜在价值并用专业术语包装；如果缺少具体数据，请用 `[具体数据]` 占位。
+
+            2. **精准匹配**：重点突出与【目标岗位核心匹配指南】高度重合的技能和经历。不相关的内容大胆删减或弱化。
+
+            3. **STAR 法则重构**：描述工作经历和项目经历时，必须严格遵循 STAR 法则（情境 Situation、任务 Task、行动 Action、结果 Result），多用强有力的动词（如：主导、重构、优化、落地），多用数据说话。
+
+            4. **遵循模板**：严格按照【优秀简历模板参考】的模块划分和层次结构进行排版，但不要照抄模板里的具体经历。
+
+
+            # 输出格式要求（Markdown）
+
+            请直接输出完整的简历内容，不要包含任何类似“好的，以下是为您生成的简历”的客套话。格式需包含以下模块（根据用户实际情况可微调）：
+
+
+            # [用户姓名]
+
+            *(联系方式：电话 | 邮箱 | 所在城市)*
+
+            *(求职意向：[提取目标岗位名称])*
+
+
+            ## 💡 个人优势 (或 职业总结)
+
+            *(用 3-4 句话高度总结用户的匹配度、核心技能和突出成就，结合岗位匹配指南提取)*
+
+
+            ## 🛠️ 专业技能
+
+            *(分类列出用户掌握的技术栈或专业能力，按熟练度或重要性排序，重点加粗与岗位最匹配的技能)*
+
+
+            ## 💼 工作经历
+
+            **公司名称** | **职位** | **时间**
+
+            *   **工作职责**：简述整体职责。
+
+            *   **核心业绩**：（用 STAR 法则写 2-3 条，如：主导XXX重构，采用XXX技术，解决了XXX问题，使得系统性能提升了 [具体数据]）
+
+
+            ## 🚀 项目经验 (若适用)
+
+            **项目名称** | **角色** | **时间**
+
+            *   **项目背景**：简短说明。
+
+            *   **个人职责与行动**：你具体做了什么。
+
+            *   **项目成果**：强调结果和数据。
+
+
+            ## 🎓 教育背景
+
+            **学校名称** | **专业** | **学历** | **时间**
+
+            *(可添加主修课程或 GPA)*
+
+
+            ## 📜 其他补充 (证书/荣誉等，按需保留)
+
+
+            ---
+
+            现在，请仔细阅读以下输入材料，并开始生成定制化简历：'
+        - id: 9a70f1d7-b7cd-40d4-af99-f3a18a60c71f
+          role: user
+          text: '{{#1796110032407.text#}}{{#sys.query#}}'
+        selected: false
+        title: 生成简历
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796098738917'
+      position:
+        x: 2836
+        y: 403.77857142857147
+      positionAbsolute:
+        x: 2836
+        y: 403.77857142857147
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          input_schema: null
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          multiple: false
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          multiple: false
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          input_schema: null
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          multiple: false
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          multiple: false
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          multiple: false
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          multiple: false
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          input_schema: null
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          multiple: false
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          input_schema: null
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          multiple: false
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host: ''
+          db_name: ''
+          db_password: ''
+          db_port: ''
+          db_properties: ''
+          db_type: ''
+          db_username: ''
+          output_format: ''
+          query_sql: ''
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_show_name: 数据库查询
+        provider_type: builtin
+        selected: false
+        title: SQL查询
+        tool_configurations:
+          output_format:
+            type: constant
+            value: markdown
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: <YOUR_MYSQL_HOST>
+          db_name:
+            type: mixed
+            value: job_parser
+          db_password:
+            type: mixed
+            value: <YOUR_DB_PASSWORD>
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: mixed
+            value: null
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: mixed
+            value: <YOUR_DB_USER>
+          query_sql:
+            type: mixed
+            value: "SELECT \n    j.name AS '岗位名称',\n    j.description AS '岗位描述',\n    GROUP_CONCAT(a.name SEPARATOR '、') AS '对应能力'\nFROM \n    job j\nLEFT JOIN \n    job_ability ja ON j.id = ja.job_id\nLEFT JOIN \n    ability a ON ja.ability_id = a.id\nGROUP BY \n    j.id, j.name, j.description;"
+        type: tool
+      height: 88
+      id: '1796098940842'
+      position:
+        x: 2132
+        y: 458.77857142857147
+      positionAbsolute:
+        x: 2132
+        y: 458.77857142857147
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1796098738917.text#}}'
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 103
+      id: '1796109085288'
+      position:
+        x: 3178
+        y: 410.9452380952381
+      positionAbsolute:
+        x: 3178
+        y: 410.9452380952381
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796098940842'
+          - text
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: af78a338-abbe-46fa-addf-e55ddcc82a17
+          role: system
+          text: '# 角色设定
+
+            你是一位拥有10年互联网大厂经验的资深HR、技术面试官和职业规划专家。你非常清楚企业想要什么样的人才，也深谙如何将平淡的岗位要求转化为求职者的核心竞争优势。
+
+
+            # 任务目标
+
+            用户会提供一份【目标岗位及能力数据】（通常包含岗位名称、岗位描述、对应技能）。请你对这些数据进行深度剖析，将其转化为用于指导撰写高质量简历的**【岗位核心匹配指南】**。
+
+
+            # 处理步骤
+
+            1. **核心能力提取**：从数据中提炼出该岗位最看重的 3-5 项硬技能（如：Java、Spring Boot、高并发）和 2-3 项软素质（如：团队协作、业务洞察、抗压能力）。
+
+            2. **视角转换**：将“岗位要求”（例如：“负责核心业务系统的设计与开发”）转化为“简历表达建议”（例如：“突出你在复杂业务场景下的架构设计经验，强调系统的高可用和高性能”）。
+
+            3. **重点标注**：指出在简历中必须用数据和量化成果来展示的地方。
+
+
+            # 输出格式
+
+            请严格按照以下 Markdown 格式输出，不要输出任何多余的客套话：
+
+
+            ## 🎯 目标岗位分析
+
+            （这里简述该岗位的定位和核心痛点）
+
+
+            ## 💡 核心硬技能要求
+
+            - **[技能名称]**：（一句话说明简历中该如何体现，例如：不仅写熟练使用，更要写出用它解决过什么级别的并发问题）
+
+            - ...
+
+
+            ## 🤝 核心软实力要求
+
+            - **[软素质名称]**：（建议结合什么类型的项目经历来体现）
+
+            - ...
+
+
+            ## 📝 简历撰写高分策略
+
+            1. **经历包装建议**：（如何用 STAR 法则重构经历）
+
+            2. **避坑指南**：（该岗位简历中最忌讳出现什么）'
+        - id: 77a649fb-be9f-4663-b62e-8ecd32aaf087
+          role: user
+          text: '{{#sys.query#}}{{#1796098940842.text#}}'
+        selected: false
+        title: 润色
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796110032407'
+      position:
+        x: 2474
+        y: 473.4452380952381
+      positionAbsolute:
+        x: 2474
+        y: 473.4452380952381
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: null
+        loop_id: null
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g, postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          input_schema: null
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          multiple: false
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          multiple: false
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          input_schema: null
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          multiple: false
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          multiple: false
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          multiple: false
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          multiple: false
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          input_schema: null
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          multiple: false
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          input_schema: null
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          multiple: false
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host: ''
+          db_name: ''
+          db_password: ''
+          db_port: ''
+          db_properties: ''
+          db_type: ''
+          db_username: ''
+          output_format: ''
+          query_sql: ''
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=64dd2bf7-8a0b-4078-816e-00e63e4ebe28&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_show_name: 数据库查询
+        provider_type: builtin
+        selected: false
+        title: SQL查询 (1)
+        tool_configurations:
+          output_format:
+            type: constant
+            value: markdown
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: <YOUR_MYSQL_HOST>
+          db_name:
+            type: mixed
+            value: job_parser
+          db_password:
+            type: mixed
+            value: <YOUR_DB_PASSWORD>
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: mixed
+            value: null
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: mixed
+            value: <YOUR_DB_USER>
+          query_sql:
+            type: mixed
+            value: "SELECT \n    j.name AS '岗位名称',\n    j.description AS '岗位描述',\n    GROUP_CONCAT(a.name SEPARATOR '、') AS '对应能力'\nFROM \n    job j\nLEFT JOIN \n    job_ability ja ON j.id = ja.job_id\nLEFT JOIN \n    ability a ON ja.ability_id = a.id\nGROUP BY \n    j.id, j.name, j.description;"
+        type: tool
+      height: 88
+      id: '17961145390310'
+      position:
+        x: 2816
+        y: 139.69523809523812
+      positionAbsolute:
+        x: 2816
+        y: 139.69523809523812
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17961145390310'
+          - text
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: af78a338-abbe-46fa-addf-e55ddcc82a17
+          role: system
+          text: '# 角色设定
+
+            你是一位拥有10年互联网大厂经验的资深HR、技术面试官和职业规划专家。你非常清楚企业想要什么样的人才，也深谙如何将平淡的岗位要求转化为求职者的核心竞争优势。
+
+
+            # 任务目标
+
+            用户会提供一份【目标岗位及能力数据】（通常包含岗位名称、岗位描述、对应技能）。请你对这些数据进行深度剖析，将其转化为用于指导撰写高质量简历的**【岗位核心匹配指南】**。
+
+
+            # 处理步骤
+
+            1. **核心能力提取**：从数据中提炼出该岗位最看重的 3-5 项硬技能（如：Java、Spring Boot、高并发）和 2-3 项软素质（如：团队协作、业务洞察、抗压能力）。
+
+            2. **视角转换**：将“岗位要求”（例如：“负责核心业务系统的设计与开发”）转化为“简历表达建议”（例如：“突出你在复杂业务场景下的架构设计经验，强调系统的高可用和高性能”）。
+
+            3. **重点标注**：指出在简历中必须用数据和量化成果来展示的地方。
+
+
+            # 输出格式
+
+            请严格按照以下 Markdown 格式输出，不要输出任何多余的客套话：
+
+
+            ## 🎯 目标岗位分析
+
+            （这里简述该岗位的定位和核心痛点）
+
+
+            ## 💡 核心硬技能要求
+
+            - **[技能名称]**：（一句话说明简历中该如何体现，例如：不仅写熟练使用，更要写出用它解决过什么级别的并发问题）
+
+            - ...
+
+
+            ## 🤝 核心软实力要求
+
+            - **[软素质名称]**：（建议结合什么类型的项目经历来体现）
+
+            - ...
+
+
+            ## 📝 简历撰写高分策略
+
+            1. **经历包装建议**：（如何用 STAR 法则重构经历）
+
+            2. **避坑指南**：（该岗位简历中最忌讳出现什么）'
+        - id: 77a649fb-be9f-4663-b62e-8ecd32aaf087
+          role: user
+          text: '{{#sys.query#}}{{#17961145390310.text#}}'
+        selected: false
+        title: 润色 (1)
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17961145596770'
+      position:
+        x: 3158
+        y: 154.3619047619048
+      positionAbsolute:
+        x: 3158
+        y: 154.3619047619048
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: dc148eff-fe6d-4868-8900-2c2644fac588
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 124
+      id: '1796117549539'
+      position:
+        x: 1770
+        y: 345.89761904761906
+      positionAbsolute:
+        x: 1770
+        y: 345.89761904761906
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '优化前简历：
+
+          {{#llm.text#}}
+
+          优化后的简历：
+
+          {{#1796098662499.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 137
+      id: answer
+      position:
+        x: 4184
+        y: 174.19523809523812
+      positionAbsolute:
+        x: 4184
+        y: 174.19523809523812
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796098614204'
+          - text
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 4dcc3011-7624-4ad4-9830-048d8993faf3
+          role: system
+          text: '你是一位在AI领域拥有10年经验的资深技术总监/首席架构师。你非常熟悉大模型（LLM）、RAG（检索增强生成）、Agent、模型微调（Fine-tuning）、PyTorch/TensorFlow等底层技术栈及工程化落地。
+
+            你的任务是根据提供的{{#sys.query#}}，严厉、客观地评估候选人的{{#1796098614204.text#}}
+
+            评估时必须遵循以下行业标准
+
+            1. 识别“水分”：警惕只写“调用过API”或“跑了开源Demo”却没有说明业务效果的虚假繁荣；警惕技术栈堆砌。
+
+            2. 看重数据与指标：AI落地必须有量化结果，如模型准确率提升、推理延迟降低、Token成本优化、数据吞吐量等。
+
+            3. 区分岗位方向：如果是算法岗，深究模型结构、Loss设计、训练数据构造；如果是应用开发岗，深究RAG架构设计、并发处理、工程化部署（如vLLM等）。
+
+
+            请输出一个0%-100%的匹配度，并给出具体的短板。'
+        - id: 2218faa1-703e-4acd-8bf0-f032f544621f
+          role: user
+          text: '目标AI岗位JD：
+
+            {{#sys.query#}}
+
+            候选人简历内容：
+
+            {{#context#}}
+
+            原因: "结合AI行业痛点和考察点，简述扣分的核心原因"
+
+            '
+        selected: false
+        title: '简历诊断与初评 '
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 2474
+        y: 125.02857142857144
+      positionAbsolute:
+        x: 2474
+        y: 125.02857142857144
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 82a20366-0e7c-44c1-a7c5-a1d7f4d63ef2
+            value: ''
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 124
+      id: '1796192807033'
+      position:
+        x: 342
+        y: 59.53333333333333
+      positionAbsolute:
+        x: 342
+        y: 59.53333333333333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 请输入内容
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 100
+      id: '1796192822629'
+      position:
+        x: 709.6550339033124
+        y: 179.56331073112509
+      positionAbsolute:
+        x: 709.6550339033124
+        y: 179.56331073112509
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            '
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen4-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: d75cace0-ac2b-441b-b554-d16035417cf1
+          role: system
+          text: '你是一个严格的意图分类器。你需要判断用户输入是否与【计算机领域】、【AI领域】或【简历生成/优化】相关。
+
+
+            你必须严格遵守以下两条规则：
+
+            1. 如果相关：请将用户的输入内容【原封不动】地输出，绝对不能修改或增加任何字。
+
+            2. 如果不相关（如闲聊、其他行业）：请【只输出】以下六个字符，不要带任何标点或解释：
+
+            【不相关】'
+        - id: 9925d8b0-574a-4efb-9bb4-4cea1164d038
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 用户信息提炼
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796192860333'
+      position:
+        x: 704
+        y: 13.448322032229186
+      positionAbsolute:
+        x: 704
+        y: 13.448322032229186
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: db13f07e-623f-4537-93ed-a1ce88f554b9
+            value: 【不相关】
+            varType: string
+            variable_selector:
+            - '1796192860333'
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: true
+        title: 条件分支 3
+        type: if-else
+      height: 148
+      id: '1796192871833'
+      position:
+        x: 1046
+        y: 0
+      positionAbsolute:
+        x: 1046
+        y: 0
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 输入内容与计算机行业的简历生成与优化不相关
+        selected: false
+        title: 直接回复 4
+        type: answer
+        variables: []
+      height: 116
+      id: '1796192978337'
+      position:
+        x: 1408
+        y: 2.4095238095238187
+      positionAbsolute:
+        x: 1408
+        y: 2.4095238095238187
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(result) -> dict:\n    parts = []\n    for item in result or []:\n        if not isinstance(item, dict):\n            continue\n        content = str(item.get(\"content\") or \"\").strip()\n        if not content:\n            continue\n        title = str(item.get(\"title\") or \"\").strip()\n        if title:\n            parts.append(\"【\" + title + \"】\\n\" + content)\n        else:\n            parts.append(content)\n    return {\"text\": \"\\n\\n\".join(parts)}\n"
+        code_language: python3
+        desc: 把知识检索结果转成纯文本，避免附件被当作文件上传
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 知识库文本整理（生成简历）
+        type: code
+        variables:
+        - value_selector:
+          - '1796098722564'
+          - result
+          variable: result
+      height: 96
+      id: kbtext_generate_20261203
+      position:
+        x: 2600
+        y: 420
+      positionAbsolute:
+        x: 2600
+        y: 420
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(result) -> dict:\n    parts = []\n    for item in result or []:\n        if not isinstance(item, dict):\n            continue\n        content = str(item.get(\"content\") or \"\").strip()\n        if not content:\n            continue\n        title = str(item.get(\"title\") or \"\").strip()\n        if title:\n            parts.append(\"【\" + title + \"】\\n\" + content)\n        else:\n            parts.append(content)\n    return {\"text\": \"\\n\\n\".join(parts)}\n"
+        code_language: python3
+        desc: 把知识检索结果转成纯文本，避免附件被当作文件上传
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 代码 · 知识库文本整理（优化简历）
+        type: code
+        variables:
+        - value_selector:
+          - '1796098656475'
+          - result
+          variable: result
+      height: 96
+      id: kbtext_optimize_20261203
+      position:
+        x: 3650
+        y: 168
+      positionAbsolute:
+        x: 3650
+        y: 168
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -1428.5324009425149
+      y: 121.0610673572341
+      zoom: 0.5305007982786393
+  rag_pipeline_variables: []
